@@ -1,0 +1,6 @@
+{
+  "appId": "uk.co.apxlifting.subpack",
+  "appName": "APX Subcontractor Pack",
+  "webDir": "www",
+  "android": { "backgroundColor": "#12284a" }
+}

@@ -1,0 +1,44 @@
+# Builds the Android APK (to send to workers) and the unsigned Play Store bundle (.aab) on GitHub,
+# and puts both on the repo's Releases page (one release per version).
+# The .aab is signed with APX's upload key off GitHub, so the key never sits in the repo.
+name: Build APX Subcontractor Pack
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm install
+      - name: Use the project's fixed signing key so updates install over the old app
+        run: mkdir -p ~/.android && cp signing/debug.keystore ~/.android/debug.keystore
+      - run: npm run prepare-web
+      - run: npx cap add android
+      - run: npx capacitor-assets generate --android || true
+      - run: npx cap sync android
+      - name: Version code for Google Play (1.2.3 becomes 10203, so it always goes up)
+        run: |
+          V=$(node -p "require('./package.json').version")
+          C=$(node -p "const [a,b,c]=require('./package.json').version.split('.').map(Number);a*10000+b*100+c")
+          sed -i "s/versionCode [0-9]*/versionCode $C/; s/versionName \"[^\"]*\"/versionName \"$V\"/" android/app/build.gradle
+          grep -E "versionCode|versionName|targetSdk" android/app/build.gradle android/variables.gradle
+      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug bundleRelease
+      - name: Put the APK on the Releases page
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          V=$(node -p "require('./package.json').version")
+          mkdir -p dist
+          BT=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)
+          "$ANDROID_HOME/build-tools/$BT/apksigner" sign --ks signing/debug.keystore --ks-pass pass:android --ks-key-alias androiddebugkey --key-pass pass:android --out "dist/APX-Subcontractor-Pack-$V.apk" android/app/build/outputs/apk/debug/app-debug.apk
+          gh release create "v$V" --title "APX Subcontractor Pack $V" --notes "Android APK for version $V." 2>/dev/null || true
+          cp android/app/build/outputs/bundle/release/app-release.aab "dist/APX-Subcontractor-Pack-$V-unsigned.aab"
+          gh release upload "v$V" "dist/APX-Subcontractor-Pack-$V.apk" "dist/APX-Subcontractor-Pack-$V-unsigned.aab" --clobber

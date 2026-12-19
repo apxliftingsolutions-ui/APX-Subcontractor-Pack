@@ -1,0 +1,32 @@
+{
+  "name": "apx-subcontractor-pack",
+  "productName": "APX Subcontractor Pack",
+  "version": "1.0.0",
+  "description": "APX Job Pack for site workers: permits, briefing and toolbox talk sign-offs, LOLER and plant checks, timesheets and their subcontractor agreement.",
+  "author": "APX Lifting Solutions Ltd",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "make-worker": "node scripts/make-worker.js",
+    "prepare-web": "node scripts/prepare.js",
+    "android:sync": "npm run prepare-web && npx cap sync android",
+    "android:apk": "npm run android:sync && cd android && gradlew.bat assembleDebug",
+    "android:aab": "npm run android:sync && cd android && gradlew.bat bundleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/filesystem": "^8.0.0",
+    "@capacitor/local-notifications": "^8.0.0",
+    "@capacitor/share": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^8.0.0",
+    "@fontsource/barlow-condensed": "^5.1.0",
+    "@fontsource/ibm-plex-mono": "^5.1.0",
+    "@fontsource/ibm-plex-sans": "^5.1.0",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "3.11.174"
+  }
+}
