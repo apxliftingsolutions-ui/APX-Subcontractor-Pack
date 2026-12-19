@@ -22,3 +22,7 @@ Push to GitHub. The Actions build puts `APX-Subcontractor-Pack-<version>.apk` on
 Or, on a PC with Android Studio installed, double-click **BUILD-ANDROID.bat**.
 
 Installing: send the APK to the worker's phone, tap it and allow "Install unknown apps". Each new version installs over the old one and keeps their data.
+
+## Logo and store graphics
+`store/logo-original.png` is the master logo. The app icon, splash screen and header mark in `assets/` are made from it,
+and `store/` holds the Google Play icon (512×512) and feature graphic (1024×500).

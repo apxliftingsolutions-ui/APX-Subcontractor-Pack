@@ -20,6 +20,8 @@ const OFFICE = ['toe', 'quote', 'inv', 'exp', 'ref', 'te', 'rev', 'aucal', 'audi
 rep('title', '<title>APX Job Pack</title>', '<title>APX Subcontractor Pack</title>');
 rep('storage key', "const LS='apx-jobpack-v1';", "const LS='apx-subpack-v1';");
 rep('logo alt', 'alt="APX Job Pack"', 'alt="APX Subcontractor Pack"');
+rep('header logo', /<img class="mark" alt="APX Subcontractor Pack" src="data:image\/png;base64,[^"]*"/,
+  '<img class="mark" alt="APX Subcontractor Pack" src="data:image/png;base64,' + fs.readFileSync(path.join(root, 'assets', 'header-mark.png')).toString('base64') + '"');
 rep('brand', '<b>APX JOB PACK</b>', '<b>APX SUBCONTRACTOR PACK</b>');
 
 // 2. Menus: worker sections only
