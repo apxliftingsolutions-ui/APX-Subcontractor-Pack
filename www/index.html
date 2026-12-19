@@ -10,6 +10,7 @@
 /* Android 16 draws the app under the status and navigation bars: keep the header and last buttons clear of them */
 header{top:0!important;padding-top:env(safe-area-inset-top,0px)}
 body{padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (max-width:600px){#wkQuals .person,#tsList .person{grid-template-columns:1fr}}
 #revBanner,#auBanner,#tsToInv,#wkWarn{display:none!important}
 .card:has(#wkList),.card:has(#wk-rtw),.card:has(#biz\.tsNote){display:none!important}
 label.f:has(#wk-cis),label.f:has(#wk-cisRef),label.f:has(#wk-cisDate),label.row:has(#wqSeen){display:none!important}
@@ -2174,7 +2175,7 @@ function renderTS(){
 function renderTsTotals(){const t=tsCur(),box=document.getElementById('tsTotals');const rows=[['Days worked',String(tsDaysWorked(t))],['Total weekly hours',fmtH(tsHrs(t))+` (${tsHrs(t)})`],[`Paid hours (min ${tsMinH()}h Mon–Fri, ${tsMinWe()}h Sat–Sun)`,fmtH(tsPaidHrs(t))]];
   const pay=tsPay(t);if(pay){rows.push([`Pay to ${pay.w.name} (day rate £${pay.w.day}${pay.otH?`, ${pay.otH} h overtime`:''})`,money(pay.gross)]);if(pay.cis!=null&&pay.cis>0)rows.push([`CIS deduction (${pay.w.cis}%)`,money(-pay.cis),'minus']);if(pay.cis!=null)rows.push(['Net pay to operative',money(pay.gross-(pay.cis||0)),'grand'])}
   box.innerHTML='';rows.forEach(([a,b,c])=>{const d=document.createElement('div');if(c)d.className=c;d.innerHTML='<span></span><span></span>';d.firstChild.textContent=a;d.lastChild.textContent=b;box.appendChild(d)});
-  if(!pay&&tsCur().operative){const d=document.createElement('div');d.className='aside';d.textContent='Add this operative on the Workers tab with a day rate to see their pay and CIS deduction.';box.appendChild(d)}}
+  if(false){const d=document.createElement('div');d.className='aside';d.textContent='Add this operative on the Workers tab with a day rate to see their pay and CIS deduction.';box.appendChild(d)}}
 function renderTsWarn(){const t=tsCur(),g=[];[[t.operative,'operative'],[t.client,'client name'],[t.site,'site address'],[t.trade,'trade']].forEach(([v,n])=>{if(!v)g.push(n)});
   if(!tsHrs(t))g.push('hours');t.days.forEach((d,i)=>{if(tsDayHrs(d)&&!d.crane&&/crane|slinger|supervisor|loader|appointed/i.test(t.trade||''))g.push(`crane ID for ${TS_DAYS[i]}`)});
   if(!t.checkSheet)g.push("client's check / inspection sheet");if(!t.sigs.client)g.push("client's signature");
@@ -2384,7 +2385,7 @@ function renderWk(){
     list.appendChild(r)});
   const qb=document.getElementById('wkQuals');qb.innerHTML='';if(!w.quals.length)qb.innerHTML='<p class="empty">No cards added yet. Add each of your cards below.</p>';
   w.quals.forEach((q,i)=>{const [t,c]=wkQState(q);const r=document.createElement('div');r.className='person';r.innerHTML='<div class="who"><b></b><small></small></div><div class="row"><span class="pill"></span><input type="date" style="width:150px"><button class="btn small ghost">✕</button></div>';
-    r.querySelector('b').textContent=q.type;r.querySelector('small').textContent=[q.num,q.level,q.seen?'original seen '+dLong(q.seenDate):'original not seen'].filter(Boolean).join(' · ');
+    r.querySelector('b').textContent=q.type;r.querySelector('small').textContent=[q.num,q.level,''].filter(Boolean).join(' · ');
     r.querySelector('.pill').textContent=t;r.querySelector('.pill').className='pill '+c;const di=r.querySelector('input');di.value=q.exp||'';di.setAttribute('aria-label','Expiry date for '+q.type);
     di.onchange=()=>{q.exp=di.value;log(`Card expiry updated: ${w.name}, ${q.type}`,S.biz.director);save();renderWk();renderWkBanner()};
     r.querySelector('button').onclick=()=>{w.quals.splice(i,1);save();renderWk();renderWkBanner()};qb.appendChild(r)});

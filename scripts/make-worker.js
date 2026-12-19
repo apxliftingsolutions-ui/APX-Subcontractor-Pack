@@ -54,6 +54,7 @@ const css = `
 /* Android 16 draws the app under the status and navigation bars: keep the header and last buttons clear of them */
 header{top:0!important;padding-top:env(safe-area-inset-top,0px)}
 body{padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (max-width:600px){#wkQuals .person,#tsList .person{grid-template-columns:1fr}}
 #revBanner,#auBanner,#tsToInv,#wkWarn{display:none!important}
 .card:has(#wkList),.card:has(#wk-rtw),.card:has(#biz\\.tsNote){display:none!important}
 label.f:has(#wk-cis),label.f:has(#wk-cisRef),label.f:has(#wk-cisDate),label.row:has(#wqSeen){display:none!important}
@@ -72,6 +73,10 @@ rep('cards hint', 'No cards recorded yet. Add each card below after seeing the o
 rep('add cards hint', "'Add their cards first.'", "'Add your cards first.'");
 // 8. New timesheets start with the worker's own name and role
 rep('ts operative', "{order:'',operative:'',trade:'',client:", "{order:'',operative:(S.workers[0]&&S.workers[0].name)||'',trade:((S.workers[0]&&S.workers[0].roles)||'').split(/[,/]/)[0].trim(),client:");
+
+// 9. No employer-only notes on cards and timesheets; lists stack on narrow phone screens
+rep('card seen note', "q.seen?'original seen '+dLong(q.seenDate):'original not seen'", "''");
+rep('ts pay note', "if(!pay&&tsCur().operative){", "if(false){");
 
 fs.writeFileSync(path.join(root, 'www', 'index.html'), h);
 console.log('  built www/index.html (APX Subcontractor Pack)');
