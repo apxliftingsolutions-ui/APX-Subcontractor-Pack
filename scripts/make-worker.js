@@ -78,5 +78,27 @@ rep('ts operative', "{order:'',operative:'',trade:'',client:", "{order:'',operat
 rep('card seen note', "q.seen?'original seen '+dLong(q.seenDate):'original not seen'", "''");
 rep('ts pay note', "if(!pay&&tsCur().operative){", "if(false){");
 
+// 10. More machines on the Plant daily checks list (see scripts/extra-equipment.js)
+rep('extra equipment', 'const PC_DAYS=', 'Object.assign(PC_TYPES,' + JSON.stringify(require('./extra-equipment.js')) + ');\nconst PC_DAYS=');
+
+// 11. Sample data is made up: no real people, employers, contracts or serial numbers
+rep('sample LOLER', /function seedLoler\(\)\{[\s\S]*?\n\}\n/, `function seedLoler(){
+  const it=(item,serial,swl)=>({id:Math.random().toString(36).slice(2,9),item,serial,swl,te:'2027-02-20',q:false});
+  const items=[it('4M Web Sling','SAMPLE-WS4-01','3T'),it('4M Web Sling','SAMPLE-WS4-02','3T'),it('8M Web Sling','SAMPLE-WS8-01','3T'),it('8M Web Sling','SAMPLE-WS8-02','3T'),
+    it('2M Round Sling','SAMPLE-RS2-01','3T'),it('6M Web Sling','SAMPLE-WS6-01','3T'),it('4 leg Chain','SAMPLE-CH4-01','11.2T'),it('2 leg Chain','SAMPLE-CH2-01','7.5T'),
+    it('Collar chain','SAMPLE-CC-01','3.15T'),it('Collar chain','SAMPLE-CC-02','3.15T')];
+  const results={};items.forEach(i=>results[i.id]={r:'pass'});
+  return {contract:'Example: Riverside Unit 4',contractNo:'C-2291',forCo:'Example: Northgate Developments Ltd',by:'Example: J. Carter',inPack:true,items,sample:true,
+    history:[{date:'2026-10-23',items:items.map(i=>({...i})),results,by:'Example: J. Carter',img:null,t:null,paper:true}],
+    cur:{date:'2026-10-30',results:{}}};
+}
+`);
+rep('sample LOLER on old installs', 'if(!S.loler) S.loler=seedLoler();',
+  "if(!S.loler||(S.loler.forCo==='Joseph Gallagher Ltd'&&S.loler.contract==='Chessington')) S.loler=seedLoler();");
+rep('sample AP', "ap:'Andrej (AP)'", "ap:'Example: S. Patel (AP)'");
+rep('old install sample AP', 'if(!S||!S.job) S=example();', "if(!S||!S.job) S=example();\nif(S.job&&S.job.ap==='Andrej (AP)')S.job.ap='Example: S. Patel (AP)';");
+rep('tbt presenter', "s.presenter=(S.biz&&S.biz.director)||'Andrej Peles'", "s.presenter=(S.workers&&S.workers[0]&&S.workers[0].name)||''");
+rep('loler by', "form.querySelector('.by').value=S.biz.director||'Andrej Peles'", "form.querySelector('.by').value=(S.workers&&S.workers[0]&&S.workers[0].name)||''");
+
 fs.writeFileSync(path.join(root, 'www', 'index.html'), h);
 console.log('  built www/index.html (APX Subcontractor Pack)');
