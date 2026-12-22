@@ -1,0 +1,80 @@
+# Builds the iPhone app on a GitHub Mac and uploads it to App Store Connect (TestFlight / App Store).
+# Signing is done by Apple (cloud-managed certificates) using an App Store Connect API key, so no
+# certificates or passwords are kept in this repo. Needs these repository secrets:
+#   ASC_KEY_ID       App Store Connect API key ID
+#   ASC_ISSUER_ID    App Store Connect issuer ID
+#   ASC_KEY_P8       the full text of the AuthKey_XXXX.p8 file
+#   APPLE_TEAM_ID    Apple Developer team ID (10 characters)
+name: Build iOS
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    steps:
+      - name: Check the App Store Connect secrets are set
+        id: gate
+        env:
+          K: ${{ secrets.ASC_KEY_ID }}
+          T: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          if [ -z "$K" ] || [ -z "$T" ]; then echo "App Store Connect secrets not set yet: skipping iOS build."; echo "go=no" >> $GITHUB_OUTPUT; else echo "go=yes" >> $GITHUB_OUTPUT; fi
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.go == 'yes'
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.go == 'yes'
+        with: { node-version: 22 }
+      - name: Build the web app and the Xcode project
+        if: steps.gate.outputs.go == 'yes'
+        run: |
+          npm install
+          npm install @capacitor/ios@^8.0.0
+          npm run prepare-web
+          npx cap add ios
+          npx capacitor-assets generate --ios || true
+          npx cap sync ios
+      - name: App settings (version, encryption, file sharing)
+        if: steps.gate.outputs.go == 'yes'
+        run: |
+          P=ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" $P || /usr/libexec/PlistBuddy -c "Set :ITSAppUsesNonExemptEncryption false" $P
+          /usr/libexec/PlistBuddy -c "Add :UIFileSharingEnabled bool true" $P || true
+          /usr/libexec/PlistBuddy -c "Add :LSSupportsOpeningDocumentsInPlace bool true" $P || true
+          /usr/libexec/PlistBuddy -c "Add :NSPhotoLibraryUsageDescription string 'Attach photos, such as receipts or inspection sheets, to your records.'" $P || true
+          /usr/libexec/PlistBuddy -c "Add :NSCameraUsageDescription string 'Take photos of inspection sheets and documents to attach to your records.'" $P || true
+      - name: Archive, sign and upload to App Store Connect
+        if: steps.gate.outputs.go == 'yes'
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          V=$(node -p "require('./package.json').version")
+          B=$(date -u +%Y%m%d%H%M)
+          KEY=$RUNNER_TEMP/AuthKey_$ASC_KEY_ID.p8
+          printf '%s' "$ASC_KEY_P8" > "$KEY"
+          AUTH="-allowProvisioningUpdates -authenticationKeyPath $KEY -authenticationKeyID $ASC_KEY_ID -authenticationKeyIssuerID $ASC_ISSUER_ID"
+          cd ios/App
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' \
+            -archivePath $RUNNER_TEMP/App.xcarchive archive $AUTH \
+            DEVELOPMENT_TEAM=$TEAM CODE_SIGN_STYLE=Automatic PRODUCT_BUNDLE_IDENTIFIER=uk.co.apxlifting.subpack \
+            MARKETING_VERSION=$V CURRENT_PROJECT_VERSION=$B TARGETED_DEVICE_FAMILY=1
+          cat > $RUNNER_TEMP/export.plist <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$TEAM</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          EOF
+          xcodebuild -exportArchive -archivePath $RUNNER_TEMP/App.xcarchive -exportOptionsPlist $RUNNER_TEMP/export.plist \
+            -exportPath $RUNNER_TEMP/export $AUTH
+          rm -f "$KEY"
+          echo "Uploaded APX Subcontractor Pack $V (build $B) to App Store Connect."
