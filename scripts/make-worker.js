@@ -14,7 +14,7 @@ const rep = (name, from, to, all) => {
 
 // Sections workers don't get. They stay in the page (the shared code expects them) but are never shown,
 // and the app starts with none of APX's business details filled in.
-const OFFICE = ['toe', 'quote', 'inv', 'exp', 'ref', 'te', 'rev', 'aucal', 'audit'];
+const OFFICE = ['toe', 'quote', 'inv', 'exp', 'cis', 'esign', 'ref', 'te', 'rev', 'aucal'];
 
 // 1. Name, storage and branding
 rep('title', '<title>APX Job Pack</title>', '<title>APX Subcontractor Pack</title>');
@@ -26,7 +26,7 @@ rep('brand', '<b>APX JOB PACK</b>', '<b>APX SUBCONTRACTOR PACK</b>');
 
 // 2. Menus: worker sections only
 rep('menu groups', /const GROUPS=\[.*?\];/,
-  "const GROUPS=[['Job & sign-offs','Sign-offs',['job','plan','load','permit','rescue','brief','tbt']],['Checks','Checks',['loler','pc']],['Timesheets','Hours',['ts']],['My details','Me',['wk']],['Export pack','Export',['pack']]];");
+  "const GROUPS=[['Job & sign-offs','Sign-offs',['job','plan','load','permit','rescue','brief','tbt']],['Checks','Checks',['loler','pc','audit']],['Timesheets','Hours',['ts']],['My details','Me',['wk']],['Export pack','Export',['pack']]];");
 rep('leftover tabs', "tabs.filter(b=>!used.has(b.dataset.tab)).forEach(",
   "const OFFICE=" + JSON.stringify(OFFICE) + ";tabs.filter(b=>!used.has(b.dataset.tab)&&!OFFICE.includes(b.dataset.tab)).forEach(");
 OFFICE.forEach(t => rep('hide tab ' + t, `data-tab="${t}" aria-selected="false"`, `data-tab="${t}" aria-selected="false" hidden`));
@@ -99,6 +99,12 @@ rep('sample AP', "ap:'Andrej (AP)'", "ap:'Example: S. Patel (AP)'");
 rep('old install sample AP', 'if(!S||!S.job) S=example();', "if(!S||!S.job) S=example();\nif(S.job&&S.job.ap==='Andrej (AP)')S.job.ap='Example: S. Patel (AP)';");
 rep('tbt presenter', "s.presenter=(S.biz&&S.biz.director)||'Andrej Peles'", "s.presenter=(S.workers&&S.workers[0]&&S.workers[0].name)||''");
 rep('loler by', "form.querySelector('.by').value=S.biz.director||'Andrej Peles'", "form.querySelector('.by').value=(S.workers&&S.workers[0]&&S.workers[0].name)||''");
+
+// 12. Site audits for workers: no Audit calendar, and the auditor is the worker
+rep('audit empty text', "No audits planned. Book one in Audit calendar, or add one with + New audit.", "No audits yet. Tap + New audit to start one.");
+rep('audit open text', "Open an audit from the list above or the calendar, or book one in Audit calendar.", "Open an audit from the list above, or tap + New audit.");
+rep('audit auditor', "auditor:S.biz.director||'Andrej Peles'", "auditor:(S.workers&&S.workers[0]&&S.workers[0].name)||''");
+rep('audit auditor field', "g('auSAuditor').value=S.biz.director||'Andrej Peles'", "g('auSAuditor').value=(S.workers&&S.workers[0]&&S.workers[0].name)||''");
 
 fs.writeFileSync(path.join(root, 'www', 'index.html'), h);
 console.log('  built www/index.html (APX Subcontractor Pack)');

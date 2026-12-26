@@ -172,6 +172,12 @@ dialog::backdrop{background:rgba(5,12,25,.6)}
 .ln .lab{display:flex;justify-content:center}
 .ln .lab input{width:20px;height:20px;accent-color:var(--hivis);margin:0}
 .ln .lab span{display:none}
+.cistot{display:grid;grid-template-columns:1fr auto;gap:6px 18px;max-width:420px;margin-left:auto;font-variant-numeric:tabular-nums}.cistot span:nth-child(even){font-family:var(--f-mono);text-align:right}.cistot .neg{color:var(--bad)}.cistot .net{font-weight:700;font-size:1.1em;border-top:1px solid var(--line);padding-top:6px}
+.esbar{position:sticky;top:calc(var(--hdr,0px) + 6px);z-index:5;background:var(--card,#fff);border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.ann.esf{background:rgba(255,214,0,.18)}
+.ann .who{position:absolute;left:0;top:-15px;font:600 10px/1 Arial,sans-serif;color:#3b6fd8;white-space:nowrap;pointer-events:none}
+.cisytd{font-size:13px;color:var(--muted)}
+table.cism{width:100%;border-collapse:collapse;font-size:14px}table.cism th,table.cism td{padding:6px 8px;border-top:1px solid var(--line);text-align:left}table.cism td.n,table.cism th.n{text-align:right;font-family:var(--f-mono);white-space:nowrap}table.cism tr.tot td{font-weight:700;border-top:2px solid var(--line)}
 @media (max-width:720px){.lnhead{display:none}.ln{grid-template-columns:1fr 1fr 1fr}.ln .d{grid-column:1/-1}.ln .lab{justify-content:flex-start;gap:6px;align-items:center}.ln .lab span{display:inline;font-size:13px;color:var(--muted)}}
 .totals{display:grid;gap:6px;margin-left:auto;width:min(100%,340px);font-variant-numeric:tabular-nums}
 .totals div{display:flex;justify-content:space-between;gap:16px}
@@ -250,6 +256,26 @@ details.card[open] summary::before{content:"\25BE  "}
 .auchip{display:block;width:100%;text-align:left;font:500 11px var(--f-body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--hivis);border-radius:5px;padding:2px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .auchip.done{border-left-color:var(--ok)} .auchip.late{border-left-color:var(--bad)} .auchip.cx{border-left-color:var(--muted);color:var(--muted);text-decoration:line-through}
 @media (max-width:640px){.aucal .dc{min-height:64px;padding:3px}.auchip{font-size:10px;padding:1px 3px}}
+.csbox{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:10px;background:var(--surface)}
+details.cssh{border:1px solid var(--line);border-radius:10px;background:var(--sunk)}
+details.cssh>summary{cursor:pointer;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;list-style:none}
+details.cssh>summary::-webkit-details-marker{display:none}
+details.cssh>summary::before{content:'▸';margin-right:4px;color:var(--muted)}details.cssh[open]>summary::before{content:'▾'}
+details.cssh>summary .t{flex:1;min-width:0}details.cssh .in{padding:0 12px 12px;display:grid;gap:8px}
+details.cssh.off{opacity:.55}
+.cssec{font-weight:700;color:var(--muted);text-transform:uppercase;font-size:12px;letter-spacing:.04em;margin-top:10px}
+.csq{display:grid;grid-template-columns:46px 1fr auto;gap:6px 10px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}
+.csq .n{font:600 13px var(--f-mono);padding-top:6px}.csq .n .stop{display:block;margin-top:3px;background:var(--bad);color:#fff;font:700 10px/1 Arial,sans-serif;padding:3px 4px;border-radius:3px;text-align:center;width:max-content}
+.csq .q{padding-top:6px;line-height:1.35}.csq .cm{grid-column:2/-1;font-size:14px;padding:6px 8px;min-height:0}
+.csb{display:flex;gap:4px}.csb button{min-width:46px;padding:7px 8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:7px;font-weight:700;cursor:pointer}
+.csb button.y[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}.csb button.n[aria-pressed=true]{background:var(--bad);border-color:var(--bad);color:#fff}.csb button.na[aria-pressed=true]{background:var(--muted);border-color:var(--muted);color:#fff}
+@media (max-width:620px){.csq{grid-template-columns:44px 1fr}.csq .csb{grid-column:2/-1}}
+.csreg{overflow-x:auto}.csreg table{border-collapse:collapse;min-width:900px;width:100%}.csreg th{font-size:11px;text-align:left;color:var(--muted);padding:4px;vertical-align:bottom}.csreg td{padding:2px;border-top:1px solid var(--line)}.csreg td input,.csreg td select{padding:5px 6px;font-size:13px;min-height:0}
+table.csscore{width:100%;border-collapse:collapse;font-size:14px}table.csscore th,table.csscore td{padding:5px 8px;border-top:1px solid var(--line);text-align:left}table.csscore td.n,table.csscore th.n{text-align:right;font-family:var(--f-mono)}table.csscore tr.tot td{font-weight:700;border-top:2px solid var(--line)}
+.csres label{display:flex;gap:8px;align-items:flex-start;padding:4px 0}.csres input{width:18px;height:18px;margin-top:2px}
+.cssig{display:grid;grid-template-columns:1.4fr 1fr .8fr;gap:8px;align-items:end}.cssig img{max-height:44px;max-width:100%;display:block;background:#fff;border-radius:4px}
+@media (max-width:620px){.cssig{grid-template-columns:1fr}}
+.csref table{width:100%;border-collapse:collapse;font-size:13px;margin:4px 0 10px}.csref th,.csref td{text-align:left;padding:4px 6px;border-top:1px solid var(--line);vertical-align:top}
 .aufind{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-left:4px solid var(--muted);border-radius:10px;background:var(--sunk)}
 .aufind.ok{border-left-color:var(--ok)} .aufind.warn{border-left-color:var(--warn)} .aufind.bad{border-left-color:var(--bad)}
 .aufind.closed{opacity:.6}
@@ -292,6 +318,8 @@ details.card[open] summary::before{content:"\25BE  "}
       <button role="tab" data-tab="quote" aria-selected="false">Quotes</button>
       <button role="tab" data-tab="inv" aria-selected="false">Invoice</button>
       <button role="tab" data-tab="exp" aria-selected="false">Expenses</button>
+      <button role="tab" data-tab="cis" aria-selected="false">CIS pay slips</button>
+      <button role="tab" data-tab="esign" aria-selected="false">Sign documents</button>
       <button role="tab" data-tab="ref" aria-selected="false">Referrals</button>
       <button role="tab" data-tab="pack" aria-selected="false">Export pack</button>
     </nav>
@@ -1225,6 +1253,12 @@ details.card[open] summary::before{content:"\25BE  "}
     </div>
     <label class="f">Site<input data-au="site"></label>
     <label class="f">Scope / what was checked<textarea data-au="scope"></textarea></label>
+    <div class="csbox" id="auCsBox">
+      <div class="row" style="justify-content:space-between"><h3 style="margin:0">Site audit check sheets</h3><span class="row" id="auCsSum"></span></div>
+      <label class="f" style="max-width:420px">Check sheet<select id="auCsSet"><option value="">None</option><option value="full">Full audit: 18 sheets, 189 checks</option><option value="brief">Brief audit: 7 sheets, 67 checks</option></select></label>
+      <div id="auCs"></div>
+      <div class="row" id="auCsBtns" hidden><button class="btn" id="auCsPdf">Export check sheets PDF</button><button class="btn ghost" id="auCsOpenAll">Open all sheets</button><span class="msg" id="auCsMsg"></span></div>
+    </div>
     <div class="row" style="justify-content:space-between"><h3 style="margin:0">Findings</h3><span class="row" id="auFindSum"></span></div>
     <datalist id="auAreas"></datalist>
     <div style="display:grid;gap:10px" id="auFind"></div>
@@ -1269,6 +1303,90 @@ details.card[open] summary::before{content:"\25BE  "}
     <p class="hint" style="margin-top:0">Exports the expenses shown above, using the period, category and search you've picked.</p>
     <div class="row"><label class="hint" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="exWithRc" checked style="width:20px;height:20px;flex:none;margin:0"> Include receipts in the PDF</label></div>
     <div class="row"><button class="btn primary" id="exPdf">Export expense report PDF</button><button class="btn" id="exCsv">Export spreadsheet (CSV)</button><span class="msg" id="exMsg"></span></div>
+  </div>
+</section>
+
+<!-- SIGN DOCUMENTS -->
+<section class="view" id="v-esign" hidden>
+  <div><h2>Sign documents</h2><p class="lede">Import a PDF or a photo of a document, add signers, then place signatures, initials, names, dates and text. Finish to get a flattened signed PDF with a signing certificate at the back, like DocuSign.</p></div>
+  <div class="card" id="esLibCard">
+    <div class="row" style="justify-content:space-between"><h3>Documents</h3><div class="row"><label class="btn primary" for="esIn">Import document…</label><input type="file" id="esIn" accept="application/pdf,image/*" hidden></div></div>
+    <p class="hint" style="margin-top:0">PDF, JPG or PNG. For a Word document, save it as PDF first (File, Save As, PDF).</p>
+    <div class="people" id="esList"></div><span class="msg" id="esLibMsg"></span>
+  </div>
+  <div id="esEditor" hidden>
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h3 id="esTitle">Document</h3><span class="pill" id="esStatus"></span></div>
+      <h3 style="margin-top:8px">Signers</h3>
+      <div class="people" id="esSigners"></div>
+      <div class="grid" id="esAddRow">
+        <label class="f">Name<input id="esSnName" placeholder="e.g. John Smith"></label>
+        <label class="f">Company / position<input id="esSnRole" placeholder="e.g. Project Manager, Client Ltd"></label>
+        <label class="f">Email (optional)<input id="esSnEmail" type="email"></label>
+      </div>
+      <div class="row"><button class="btn small" id="esSnAdd">+ Add signer</button><span class="hint">Other signers sign on this device, in person. Hand them the phone or laptop when their signature is needed.</span></div>
+    </div>
+    <div class="esbar" id="esBar">
+      <div class="row" style="gap:8px;flex-wrap:wrap"><label class="f" style="margin:0;min-width:200px">Placing for<select id="esWho"></select></label>
+        <div class="seg" id="esModes"><button data-m="sig" aria-pressed="true">Signature</button><button data-m="init" aria-pressed="false">Initials</button><button data-m="name" aria-pressed="false">Name</button><button data-m="date" aria-pressed="false">Date</button><button data-m="text" aria-pressed="false">Text</button><button data-m="tick" aria-pressed="false">Tick</button><button data-m="off" aria-pressed="false">Scroll only</button></div></div>
+      <div class="row" id="esTextRow" hidden><input id="esText" placeholder="Text to place" style="flex:1"></div>
+      <div class="row" style="justify-content:space-between;gap:8px"><span class="hint" id="esHint">Tap the page to place. Drag to move, drag the blue corner to resize, red ✕ to delete.</span>
+        <div class="row"><button class="btn small ghost" id="esReMine">Re-draw my signature</button><button class="btn small ghost" id="esClose">Back to documents</button><button class="btn primary" id="esFinish">Finish &amp; export signed PDF</button></div></div>
+      <span class="msg" id="esMsg"></span>
+    </div>
+    <div class="pages" id="esPages" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<!-- CIS PAY SLIPS -->
+<section class="view" id="v-cis" hidden>
+  <div><h2>CIS pay slips</h2><p class="lede">Payment and deduction statements for subcontractors you pay under the Construction Industry Scheme. Each slip works out the CIS deduction, keeps the tax-year totals, and feeds the monthly summary for your CIS300 return.</p></div>
+  <div class="note" id="cisWarn" hidden></div>
+  <div class="card">
+    <h3>Your CIS contractor details</h3>
+    <div class="grid">
+      <label class="f">Employer PAYE reference<input id="cis-payeRef" data-bind="biz.payeRef" class="mono" placeholder="e.g. 123/AB45678"></label>
+      <label class="f">Accounts Office reference<input id="cis-aoRef" data-bind="biz.aoRef" class="mono" placeholder="e.g. 123PA00012345"></label>
+    </div>
+    <p class="hint" style="margin:0">Both are on the letter HMRC sent when you registered as a contractor. The PAYE reference is printed on every statement.</p>
+  </div>
+  <div class="note" id="cisEditBar" hidden style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><span id="cisEditTxt"></span><button class="btn small" id="cisEditCancel">Cancel editing</button></div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><h3 id="cisTitle">New pay slip</h3><span class="pill" id="cisRatePill"></span></div>
+    <div class="grid">
+      <label class="f">Subcontractor<select id="cisWho"></select></label>
+      <label class="f">Name<input id="cis-name" data-cis="name"></label>
+      <label class="f">Trading name (if any)<input id="cis-trading" data-cis="trading"></label>
+      <label class="f">UTR<input id="cis-utr" data-cis="utr" class="mono" inputmode="numeric"></label>
+      <label class="f">CIS status from HMRC<select id="cis-rate" data-cis="rate"><option value="20">Registered: 20% deduction</option><option value="30">Not registered: 30% deduction</option><option value="gross">Gross payment: no deduction</option></select></label>
+      <label class="f">Verification number<input id="cis-ver" data-cis="ver" class="mono" placeholder="e.g. V1234567890"></label>
+    </div>
+    <label class="f">Address<textarea id="cis-address" data-cis="address" rows="2"></textarea></label>
+    <div class="grid">
+      <label class="f">Pay date<input type="date" id="cis-payDate" data-cis="payDate"></label>
+      <label class="f">Work period ending<input type="date" id="cis-periodEnd" data-cis="periodEnd"></label>
+      <label class="f">Tax month ending<input id="cisTaxMonth" readonly tabindex="-1" class="mono"></label>
+      <label class="f">Job / site (optional)<input id="cis-site" data-cis="site"></label>
+    </div>
+    <h3 style="margin-top:14px">Work paid for</h3>
+    <div class="ln lnhead" aria-hidden="true"><span>Description</span><span>Units</span><span>Unit</span><span>Rate (£)</span><span style="text-align:right">Amount</span><span>Materials</span><span></span></div>
+    <div id="cisLines"></div>
+    <div class="row"><button class="btn small" id="cisAdd">+ Add line</button><button class="btn small" id="cisFromTs">Fill from timesheets</button><span class="hint" id="cisTsHint"></span></div>
+    <p class="hint">Tick Materials only for materials the subcontractor bought for the job. They're paid in full with no deduction. Travel and expenses count as labour, so CIS is deducted from them. Leave VAT out: amounts are before VAT.</p>
+    <div class="cistot" id="cisTot"></div>
+    <p class="cisytd" id="cisYtd" style="text-align:right"></p>
+  </div>
+  <div class="row"><button class="btn primary" id="cisSave">Save &amp; export pay slip PDF</button><button class="btn" id="cisDraft">Preview draft PDF</button><button class="btn ghost" id="cisNew">Start a new pay slip</button><span class="msg" id="cisMsg"></span></div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><h3>Saved pay slips</h3><span class="hint mono" id="cisSum"></span></div>
+    <div class="people" id="cisList"></div>
+  </div>
+  <div class="card">
+    <h3>Monthly CIS summary</h3>
+    <p class="hint" style="margin-top:0">The figures for your CIS300 monthly return. A tax month runs from the 6th to the 5th. File the return by the 19th and pay the deductions to HMRC by the 22nd (the 19th by post), even if you paid nobody that month ("nil return").</p>
+    <label class="f" style="max-width:320px">Tax month ending<select id="cisMonth"></select></label>
+    <div id="cisMonthTbl"></div>
+    <div class="row"><button class="btn" id="cisCsv">Export month (CSV)</button><button class="btn" id="cisMonthPdf">Export all slips for the month (PDF)</button><span class="msg" id="cisMonthMsg"></span></div>
   </div>
 </section>
 
@@ -1518,6 +1636,8 @@ if(!S.teSeq) S.teSeq=1;
 if(!S.reviews) S.reviews=[];
 if(!S.workers){S.workers=[];S.wkCur=0;S.wkSeq=1}
 if(!S.ts){S.ts={list:[],cur:0};S.tsSeq=1}
+if(!S.esign) S.esign={docs:[],cur:'',seq:1};
+if(!S.cis) S.cis={list:[],seq:1,draft:null,edit:null,month:''};
 if(!S.ref){S.ref={partners:[],items:[],cur:0};S.refSeq=1}
 if(!S.audits) S.audits={list:[],curId:'',seq:1,month:''};
 if(!S.te){const ex=newTE();Object.assign(ex,{desc:'4 leg 10 mm grade 8 chain sling c/w safety hooks and shorteners, EWL 5.4 m',serial:'EXAMPLE-001',swl:'6.7 t',example:true});S.te={certs:[ex],cur:0}}
@@ -1538,13 +1658,13 @@ function show(name){
   tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===name));
   try{tabs.find(b=>b.dataset.tab===name).scrollIntoView({block:'nearest',inline:'nearest'})}catch(e){}
   document.querySelectorAll('section.view[id^="v-"]').forEach(s=>s.hidden=s.id!=='v-'+name);
-  if(name==='plan')ensurePlan(); if(name==='pack')renderPack(); if(name==='inv'||name==='toe')fill(); if(name==='inv')renderInv(); if(name==='exp')renderExp(); if(name==='pc')renderPC(); if(name==='quote'){fill();renderQuote()} if(name==='toe')renderToe(); if(name==='te')renderTE(); if(name==='rev')renderRev(); if(name==='tbt')renderTBT(); if(name==='wk')renderWk(); if(name==='ts'){fill();renderTS()} if(name==='ref')renderRef(); if(name==='aucal')renderAuCal(); if(name==='audit')renderAudit(); if(name==='brief')renderBriefOpts(); if(name==='rescue')renderRescue();
+  if(name==='plan')ensurePlan(); if(name==='pack')renderPack(); if(name==='inv'||name==='toe')fill(); if(name==='inv')renderInv(); if(name==='exp')renderExp(); if(name==='cis'){fill();renderCis()} if(name==='esign')esShow(); if(name==='pc')renderPC(); if(name==='quote'){fill();renderQuote()} if(name==='toe')renderToe(); if(name==='te')renderTE(); if(name==='rev')renderRev(); if(name==='tbt')renderTBT(); if(name==='wk')renderWk(); if(name==='ts'){fill();renderTS()} if(name==='ref')renderRef(); if(name==='aucal')renderAuCal(); if(name==='audit')renderAudit(); if(name==='brief')renderBriefOpts(); if(name==='rescue')renderRescue();
   window.scrollTo({top:0});
 }
 tabs.forEach(b=>b.onclick=()=>show(b.dataset.tab));
 /* group the section tabs into drop-down menus */
 (()=>{const nav=document.querySelector('.tabs');if(!nav)return;
-  const GROUPS=[['Job & permits','Job',['job','plan','load','permit','rescue']],['Site team','Site',['brief','tbt','wk','ts']],['Inspections','Checks',['loler','pc','te','rev','aucal','audit']],['Office','Office',['toe','quote','inv','exp','ref']],['Export pack','Export',['pack']]];
+  const GROUPS=[['Job & permits','Job',['job','plan','load','permit','rescue']],['Site team','Site',['brief','tbt','wk','ts']],['Inspections','Checks',['loler','pc','te','rev','aucal','audit']],['Office','Office',['toe','quote','inv','exp','cis','esign','ref']],['Export pack','Export',['pack']]];
   const byTab=Object.fromEntries(tabs.map(b=>[b.dataset.tab,b]));const used=new Set();const wraps=[];
   nav.classList.add('grouped');nav.setAttribute('role','menubar');
   const closeAll=except=>wraps.forEach(w=>{if(w!==except&&w.menu){w.menu.hidden=true;w.btn.setAttribute('aria-expanded','false')}});
@@ -1583,7 +1703,7 @@ document.getElementById('newJob').onclick=()=>{
   Object.keys(fresh.job).forEach(k=>fresh.job[k]='');
   fresh.job.ref='APX-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-01';
   fresh.permit={enabled:false,no:'',wind:'',windNow:'',from:'',to:'',radio:'',cond:'',checks:{},sigs:{}};
-  fresh.load=blankLoad(); fresh.rescue=blankRescue(); fresh.loler=S.loler; fresh.pc=S.pc; fresh.exp=S.exp; fresh.biz=S.biz; fresh.invoices=S.invoices; fresh.exp=S.exp; fresh.expSeq=S.expSeq; fresh.quotes=S.quotes; fresh.quoteSeq=S.quoteSeq; fresh.quote=S.quote; fresh.invSeq=S.invSeq; fresh.toeSeq=S.toeSeq; fresh.te=S.te; fresh.teSeq=S.teSeq; fresh.reviews=S.reviews; fresh.ref=S.ref; fresh.refSeq=S.refSeq; fresh.audits=S.audits; fresh.ts=S.ts; fresh.tsSeq=S.tsSeq; fresh.workers=S.workers; fresh.wkCur=S.wkCur; fresh.wkSeq=S.wkSeq; fresh.tbt=S.tbt; if(fresh.tbt){fresh.tbt.sess.sig=null;fresh.tbt.sess.loc=null;fresh.tbt.sess.notes=null}
+  fresh.load=blankLoad(); fresh.rescue=blankRescue(); fresh.loler=S.loler; fresh.pc=S.pc; fresh.exp=S.exp; fresh.biz=S.biz; fresh.invoices=S.invoices; fresh.exp=S.exp; fresh.expSeq=S.expSeq; fresh.quotes=S.quotes; fresh.quoteSeq=S.quoteSeq; fresh.quote=S.quote; fresh.invSeq=S.invSeq; fresh.toeSeq=S.toeSeq; fresh.te=S.te; fresh.teSeq=S.teSeq; fresh.reviews=S.reviews; fresh.ref=S.ref; fresh.refSeq=S.refSeq; fresh.audits=S.audits; fresh.ts=S.ts; fresh.tsSeq=S.tsSeq; fresh.workers=S.workers; fresh.cis=S.cis; fresh.esign=S.esign; fresh.myInit=S.myInit; fresh.wkCur=S.wkCur; fresh.wkSeq=S.wkSeq; fresh.tbt=S.tbt; if(fresh.tbt){fresh.tbt.sess.sig=null;fresh.tbt.sess.loc=null;fresh.tbt.sess.notes=null}
   fresh.example=false; fresh.mySig=S.mySig;
   S=fresh; S.toe=newToe(); S.inv=newInvoice(); renderToe(); pdfBytes=null; savePdf(); save(); fill(); refresh(); renderChecks(); renderPermitSigs(); renderLoadChecks(); renderLoadSigs(); renderPeople(); renderLoler(); planLoaded=false; ensurePlan(true); renderRescue();
 };
@@ -2714,6 +2834,176 @@ if(rvAndroid){const h=document.querySelector('#v-rev .lede');if(h)h.textContent+
 if(rvNative)setTimeout(()=>rvNotifyDue(false),1500);
 setInterval(()=>{renderRevBanner();if(rvNative)rvNotifyDue(false)},3600e3);
 
+const AUCS={"full":{"name":"Full audit","sheets":[{"no":1,"title":"Site lifting audit","kind":"front"},{"no":2,"title":"Appointments and site documents","secs":[["Who does what",[["2.1","Appointed Person named in writing, with the right card and experience for these lifts",1],["2.2","Lift supervisor named for every shift where lifting takes place",1],["2.3","Slinger/signallers named, and enough of them for the blind lifts and landing points",0],["2.4","Written appointments in place for the crane coordinator (where cranes overlap) and temporary works coordinator",0],["2.5","Clear who is responsible for the lift: contract lift or crane hire, and terms understood by both sides",0],["2.6","Subcontractors who do their own lifting have their own Appointed Person, or are covered by the main contractor's",0]]],["Site documents",[["2.7","Construction phase plan covers lifting operations and matches what is happening on site",0],["2.8","Current lifting equipment register held on site (cranes, plant, hoists and accessories)",0],["2.9","Thorough examination reports can be produced for every item in use",0],["2.10","Employers' liability, public liability and hired-in plant insurance in date",0],["2.11","Daily lifting schedule or crane booking system in use",0],["2.12","Lifting coordination meetings held and minuted",0],["2.13","Pre-hire checks made on plant suppliers before delivery",0]]],["Previous audit",[["2.14","Actions from the last audit closed out, with evidence",0],["2.15","The same faults are not coming up again",0]]]]},{"no":3,"title":"Lift plans, RAMS and permits","secs":[["Lift plan",[["3.1","Current lift plan in place for every lift being carried out, within its review date",1],["3.2","Written or approved by a competent Appointed Person, signed and dated",0],["3.3","Lift category (basic, standard, complex) is right for the job",0],["3.4","Revision on site is the latest one, and old revisions have been withdrawn",0],["3.5","Machine, configuration, counterweight, jib length and radius on site match the plan",1],["3.6","Load weights confirmed from drawings, delivery notes or weighing, not guessed",0],["3.7","Total load includes hook block, accessories and any fly jib, and is inside the rated capacity",1],["3.8","Slinging method and sling angles shown for each load type",0],["3.9","Drawings show crane position, radius, load route, laydown and exclusion zone",0],["3.10","Repeat lifts are covered by a schedule of common lifts, and nothing outside it is being lifted",0]]],["Ground and temporary works",[["3.11","Outrigger, track or base loads worked out and checked against the ground or slab capacity",1],["3.12","Temporary works design and permit to load in place for crane bases, mats, platforms and slabs",1],["3.13","Underground services, basements, voids and excavations checked",0]]],["RAMS and briefings",[["3.14","RAMS are specific to this site and tie in with the lift plan",0],["3.15","Lift team briefed on the current plan, and everyone has signed the briefing",1],["3.16","Permit to lift issued where required, in date and signed",0],["3.17","Changes stopped, reviewed by the Appointed Person and re-briefed before work carried on",0],["3.18","Third-party and subcontractor lift plans reviewed and accepted before use",0]]]]},{"no":4,"title":"Tickets, training and medicals","secs":[["Tickets and qualifications",[["4.1","Card seen for every operator, slinger/signaller, supervisor and Appointed Person, and in date",1],["4.2","Cards checked with the card scheme (online or smart card), not just by eye or photocopy",0],["4.3","Card category matches the machine being used, including size, type and lifting duties",1],["4.4","Photo and name on the card match the person",0],["4.5","Trained (red card) operators are supervised and have a plan to reach the competent card",0],["4.6","Site supervisors and managers hold in-date SSSTS / SMSTS or equal",0]]],["Training on the actual machine",[["4.7","Familiarisation on the exact make and model recorded, signed by operator and trainer",1],["4.8","Familiarisation covers controls, load chart, rated capacity limiter, emergency lowering and isolation",0],["4.9","Recent operating experience seen in a logbook or employer record",0],["4.10","Extra training held where needed: MEWP, harness, tower crane rescue, spider crane, glazing robot, remote control",0],["4.11","Operator's manual and load chart available in a language the operator understands",0]]],["Medicals and fitness for work",[["4.12","Safety critical or fitness-for-work medical in date for operators, slinger/signallers and supervisors, as the site requires",1],["4.13","Medical covers the job they do (cab operator, working at height, night work)",0],["4.14","Restrictions on the certificate, such as glasses or no night work, are being followed",0],["4.15","Drug and alcohol policy in place and testing up to date where the client requires it",0],["4.16","Working hours, breaks and travel time managed. Tower crane operators get relief breaks",0]]],["Site induction",[["4.17","Everyone in the lift team inducted, with right to work and next of kin checked by the main contractor",0],["4.18","Right PPE worn. Slinger/signallers easy to pick out",0]]]],"intro":"Record names and expiry dates on Sheet 5. For medicals, look only at the certificate: fit, not fit, restrictions and expiry. Do not ask for or write down medical conditions."},{"no":5,"title":"People register","reg":{"title":"People register","note":"Write the expiry date in full. Tick OK if everything is in order. If not, tick No and carry it to Sheet 16.","cols":[["Name",3],["Employer",2.4],["Role",2],["Card scheme and no.",2.6],["Categories held",2],["Card expiry",1.6,"date"],["Machine familiarised on, and date",2.6],["Medical expiry",1.6,"date"],["Lift plan briefed",1.3]]}},{"no":6,"title":"Equipment examination and inspection","secs":[["Thorough examination (LOLER)",[["6.1","In-date report of thorough examination for every machine: 12 months, or 6 months if it lifts people",1],["6.2","Where an examination scheme sets other intervals, a copy is on site and is being followed",0],["6.3","Serial number on the report matches the plate on the machine",0],["6.4","Report names a competent person who is independent enough to be impartial",0],["6.5","No open defects on the report. Any dated repairs done before their deadline, with proof",1],["6.6","Examined again after installation, a change of configuration, major repair, or damage",1],["6.7","Attachments such as hooks, forks, jibs, winches, buckets and platforms are covered by a report",0]]],["Inspection and maintenance",[["6.8","Daily pre-use checks done and signed by the operator before work starts",1],["6.9","Weekly inspections recorded with no gaps",0],["6.10","Defects reported, machine taken out of use where needed, and repair signed off",0],["6.11","Service and maintenance up to date to the maker's schedule",0]]],["Condition and markings",[["6.12","Safe working load, and load chart for the configuration in use, clearly displayed",1],["6.13","Rated capacity indicator / limiter fitted where required, working, and not overridden",1],["6.14","Limit switches, alarms, emergency stops and slew / height limiters working",1],["6.15","Tyres, tracks, hydraulics, ropes, hooks and safety catches free from visible damage or leaks",0],["6.16","Mirrors, cameras, beacon, lights and seat belt working",0],["6.17","Declaration of conformity and operator's manual available",0],["6.18","Keys controlled, and machine secured when not in use",0]]]],"intro":"List every machine on Sheet 7, then complete the sheet for that type of machine (10 to 13)."},{"no":7,"title":"Equipment register","reg":{"title":"Equipment register","note":"Include cranes, lorry loaders, excavators used for lifting, telehandlers, forklifts, MEWPs, hoists and gantries. Interval is 6 or 12 months, or as set by an examination scheme.","cols":[["Machine, make and model",3.2],["Serial / fleet no.",2],["Owner / hirer",1.8],["SWL / max capacity",1.6],["Lifts people?",1.2],["Interval (months)",1.2],["Report no.",1.7],["Last examined",1.6,"date"],["Next due",1.6,"date"],["Weekly check date",1.6,"date"]]}},{"no":8,"title":"Lifting accessories","secs":[["Certificates and control",[["8.1","In-date report of thorough examination for every accessory: every 6 months",1],["8.2","Each item has its own ID, which matches the register and the report",0],["8.3","Colour code or tag system in use, and the current colour is displayed on site",0],["8.4","Safe working load marked and readable on every item",1],["8.5","Accessories brought in by subcontractors checked and added to the register",0],["8.6","Accessories delivered with the load (lorry slings, lifting frames) are covered too",0]]],["Condition: check a sample by hand",[["8.7","Chains: no stretched, bent, cracked or worn links, and shorteners and hooks in good order",1],["8.8","Web and round slings: no cuts, burns, chemical damage or missing labels, and sleeves used on sharp edges",1],["8.9","Wire ropes: no broken strands, kinks, crushing or corrosion",1],["8.10","Shackles: right pin fitted and secured, no home-made pins or bolts",0],["8.11","Eyebolts: right type for angled loads, correct thread, fully seated",0],["8.12","Spreader beams, frames, C-hooks, block grabs, skips and stillages: marked, undamaged and suitable for the load",0],["8.13","Fork-mounted hooks and attachments secured and approved for the machine",0],["8.14","Tag lines suitable and in good condition",0]]],["Storage and disposal",[["8.15","Accessories stored off the ground, dry and away from chemicals",0],["8.16","Damaged or out-of-date items taken out of use, quarantined and tagged",1],["8.17","Pre-use check done by the slinger every time, not just at issue",0]]]],"intro":"Record the sample you checked on Sheet 9. If one item in the sample fails, check them all."},{"no":9,"title":"Accessories register","reg":{"title":"Accessories register","note":"Thorough examination every 6 months.","cols":[["Accessory type and size",3.2],["ID no.",2],["Owner",1.6],["SWL",1.2],["Report no.",1.7],["Last examined",1.6,"date"],["Next due (6 months)",1.7,"date"],["Colour code",1.4],["Condition seen",2.6]]}},{"no":10,"title":"Tower crane","secs":[["Base, structure and certificates",[["10.1","Base / foundation design, independent check and temporary works sign-off on file",1],["10.2","Thorough examination after erection, before first use, and again after climbing or changing the jib or ties",1],["10.3","Erection, climbing and dismantling carried out to a specific lift plan and method statement",0],["10.4","Base inspected: no water, movement, cracking or stored materials. Bolts / pins checked and recorded",0],["10.5","Ties to the building installed to design, with loads accepted by the structural engineer",0],["10.6","Mast verticality checked and recorded",0],["10.7","Earthing / lightning protection and electrical test in date",0]]],["Safe use",[["10.8","Wind speed device working, reading seen by operator, and out-of-service limit known",1],["10.9","Crane left free to slew (or to maker's instructions) when out of service, and slew radius clear",1],["10.10","Overlapping cranes: coordination plan, priority rules and anti-collision / zoning working",1],["10.11","Zoning protects railways, roads, schools and public areas, and oversail licences are in place",0],["10.12","Overload and moment limits tested at the set intervals and recorded",0],["10.13","Ropes, sheaves, hook block, trolley and brakes inspected on the weekly check",0],["10.14","Signs, banners or netting on the crane allowed for in the wind calculation",0],["10.15","Aviation warning light and airport notification in place where required",0]]],["Access and operator welfare",[["10.16","Ladders, platforms, gates and guardrails sound, and base access locked to stop unauthorised climbing",1],["10.17","Cab condition, heating, visibility, communication and fire extinguisher satisfactory",0],["10.18","Rescue plan and rescue kit for the operator in place, team trained and practised",1]]]],"extra":["Make and model","Serial / fleet no.","Operator","Examination expiry"],"machine":1},{"no":11,"title":"Mobile, crawler and lorry loader cranes","secs":[["Set-up",[["11.1","Set up where the lift plan shows, on the approved ground or platform",1],["11.2","Outriggers / stabilisers fully deployed, or to a duty chart that allows less",1],["11.3","Mats of the size and type in the plan, level and fully supported",1],["11.4","Crane level, checked on the indicator and rechecked during the shift",0],["11.5","Safe distance from excavations, retaining walls, basements and services",1],["11.6","Tail swing barriered, with no trap points against fixed objects",0],["11.7","Tracking platform and permit in place for crawler cranes and pick-and-carry duties",0]]],["Crane configuration",[["11.8","Counterweight, boom length, fly jib and rope falls match the limiter setting and lift plan",1],["11.9","Rated capacity limiter code checked by operator and supervisor together",0],["11.10","Hook block weight allowed for, and hoist limit working",0],["11.11","Wind speed at boom tip checked against the limit for the crane and the load",0]]],["Lorry loader (HIAB)",[["11.12","Load chart for the actual vehicle, including any winch, jib or grab fitted",0],["11.13","Stabilisers deployed on both sides, or loader restricted to match. Interlocks and warnings working",1],["11.14","Operator controls from a safe position, not between load and vehicle",0],["11.15","Delivery driver has a lift plan and card, and is briefed and inducted before unloading",0],["11.16","Safe way of slinging on the lorry bed, with edge protection or work done from the ground",0]]],["Spider and mini cranes",[["11.17","Floor loading checked for travel and set-up, and legs set to the approved configuration",0],["11.18","Load and people kept clear of leading edges, and accessories tethered where needed",0]]]],"extra":["Make and model","Serial / fleet no.","Operator","Examination expiry"],"machine":1},{"no":12,"title":"Excavators, telehandlers and forklifts","secs":[["Excavator used for lifting",[["12.1","Machine has a lifting point designed for the job. No chains wrapped round teeth or bucket",1],["12.2","Lifting duty chart in the cab for the boom, dipper and quick hitch fitted",1],["12.3","Boom and dipper check valves and overload warning fitted and switched on where required",1],["12.4","Quick hitch: pin in and locked, checked at every bucket change. Operator has shown how",1],["12.5","Bucket taken off where the plan needs it, and its weight allowed for if not",0],["12.6","Operator's card covers lifting, and a trained slinger/signaller is present",0],["12.7","Pick and carry only on level, prepared ground, load kept low and controlled",0]]],["Telehandler",[["12.8","Right load chart for the attachment fitted, and stability indicator working",1],["12.9","Suspended loads only with an approved hook attachment and lift plan",1],["12.10","Forks fully under the load, evenly spread, pins and locks in place",0],["12.11","Travels with the boom down, on suitable ground, with clear view or a banksman",0],["12.12","Loading bays rated for the load, gates interlocked or controlled, nobody inside the drop zone",0]]],["Forklift",[["12.13","Mast chains, forks, heels and load backrest checked, and rated capacity plate readable",0],["12.14","Battery charging or LPG refuelling area safe",0]]],["All machines",[["12.15","People and plant kept apart: barriers, marked routes and no entry without a signal from the operator",1],["12.16","Seat belt worn, and doors, guards and roll-over protection in place",1],["12.17","360 cameras / mirrors clean and working, reversing kept to a minimum",0]]]],"extra":["Make and model","Serial / fleet no.","Operator","Examination expiry"],"machine":1},{"no":13,"title":"MEWPs, hoists and lifting people","secs":[["MEWPs",[["13.1","In-date thorough examination: every 6 months",1],["13.2","Operator holds the right IPAF (or equal) category, and is familiarised on that machine",1],["13.3","Harness with short adjustable lanyard clipped on in boom-type MEWPs, and harness in date",1],["13.4","Ground conditions, covers, slopes and wind limit checked for the machine",0],["13.5","Overhead crushing hazards assessed, and secondary guarding fitted where needed",0],["13.6","Rescue plan in place, with a trained person on the ground who can use the lower controls",1],["13.7","MEWP not used as a crane, and no one climbs out at height unless planned",0]]],["Goods and passenger hoists",[["13.8","Thorough examination in date: 6 months if it carries people, 12 months for goods only",1],["13.9","Examined after installation and after each change in height",1],["13.10","Landing gates interlocked, base enclosure secure, and nobody can lean into the hoistway",0],["13.11","Hoist ties and base to design, with overload device and overspeed (drop) test in date",0],["13.12","Trained operator named. Load and passenger limits shown at every landing",0]]],["People lifted by crane (man-riding basket)",[["13.13","Only used where there is no safer way, with a specific lift plan and risk assessment",1],["13.14","Crane suitable for lifting people, and crane, basket and accessories all on 6-month examination",1],["13.15","Basket marked with SWL and number of people, inspected daily, and harnesses clipped on",1],["13.16","Trial lift done, constant communication kept, and rescue plan in place",1]]]],"extra":["Make and model","Serial / fleet no.","Operator","Examination expiry"],"machine":1},{"no":14,"title":"Site set-up and emergency plan","secs":[["Exclusion zones and layout",[["14.1","Exclusion zone in place, signed and policed. Nobody working or walking under loads",1],["14.2","Public, neighbours, roads and footpaths protected, with closures or licences in place",1],["14.3","Laydown areas level, clear, big enough and rated for the load",0],["14.4","Safe access and edge protection where loads are landed",0],["14.5","Delivery vehicles have a planned route, holding area and traffic marshal",0],["14.6","Lighting good enough at pick-up, landing and along the load route",0]]],["Nearby hazards",[["14.7","Overhead power lines identified, with safe distances agreed with the network operator and barriers up",1],["14.8","Rail, airport or highway approvals in place where the crane or load could affect them",1],["14.9","Other cranes, MEWPs, scaffolds and concrete pumps coordinated",0]]],["Weather",[["14.10","Wind limit for the crane and each load type known. Someone named to check it and stop work",1],["14.11","Large, light or sheet loads have a lower wind limit set",0],["14.12","Plan for lightning, ice, fog, heavy rain and low sun",0]]],["Emergency",[["14.13","Emergency plan covers a stuck load, crane breakdown, contact with power lines and collapse",1],["14.14","Rescue at height plan does not rely only on the fire service, and has been practised",1],["14.15","First aiders, trauma kit and emergency contact numbers known to the lift team",0]]],["Incidents and near misses",[["14.16","Lifting incidents and near misses recorded, investigated and shared",0],["14.17","Team knows which lifting failures must be reported under RIDDOR",0],["14.18","Anyone can stop a lift, and the team says so when asked",0]]]]},{"no":15,"title":"Watching a live lift","secs":[["Before the lift",[["15.1","Team can show the plan, and tell you the load weight, radius and their own role",0],["15.2","Pre-use checks done on the machine and accessories",0],["15.3","Load secured, balanced, free of loose items, and slung as shown in the plan",1],["15.4","Radios tested on a clear channel, or hand signals agreed. One signaller in charge",1]]],["During the lift",[["15.5","Lift supervisor present and watching the lift",1],["15.6","Test lift just off the ground to check balance, brakes and slinging",0],["15.7","Nobody under the load or between the load and a fixed object",1],["15.8","Load moved smoothly on the planned route, and controlled with tag lines where needed",0],["15.9","Actual weight and radius on the indicator are inside the plan and rated capacity",1],["15.10","Blind lifts have a signaller at both ends and clear handover of control",0],["15.11","Operator stops if communication is lost or signals are not clear",0],["15.12","Load never left hanging unattended",1]]],["Landing",[["15.13","Load landed on bearers and stable before the slings are taken off",0],["15.14","Slingers have safe access to unhook. No climbing on loads",0],["15.15","Hooks and chains secured before the crane moves away",0]]],["Afterwards",[["15.16","Any problems fed back to the Appointed Person and the plan updated",0]]]],"extra":["Lift / load description","Load weight","Radius","Capacity at radius","Lift plan no. / rev"]},{"no":16,"title":"Findings and actions","kind":"actions"},{"no":17,"title":"Result and sign-off","kind":"result"},{"no":18,"title":"Quick reference: what should be in date","kind":"ref"}],"front":[["Main contractor","client"],["Site / project","site"],["Site address","addr"],["Audit date","date"],["Audit no.","ref"],["Next audit due","next","date"],["Auditor (name, card no.)","auditor"],["Site contact / role","contact"],["Site Appointed Person","ap"],["Lift supervisor(s) on shift","ls"],["Weather / wind at time of audit","wx"],["Lifts taking place during audit","lifts"]],"actSheet":16},"brief":{"name":"Brief audit","sheets":[{"no":1,"title":"Site details, paperwork and lift plan","secs":[["Paperwork and lift plan",[["1.1","Appointed Person named in writing, with the right card and experience for these lifts",1],["1.2","Lift supervisor named for every shift where lifting takes place",1],["1.3","Current lift plan in place for every lift being carried out, within its review date",1],["1.4","Plan signed by a competent Appointed Person, and the latest revision is the one in use",0],["1.5","Machine, configuration, counterweight, jib length and radius on site match the plan",1],["1.6","Total load includes hook block, accessories and any fly jib, and is inside the rated capacity",1],["1.7","Outrigger, track or base loads worked out and checked against the ground or slab capacity",1],["1.8","Temporary works design and permit to load in place for crane bases, mats, platforms and slabs",1],["1.9","Lift team briefed on the current plan, and everyone has signed the briefing",1],["1.10","RAMS specific to the site, and permit to lift in date where required",0],["1.11","Liability and hired-in plant insurance in date",0],["1.12","Actions from the last audit closed out",0]]]]},{"no":2,"title":"People, machines and accessories","secs":[["People",[["2.1","Card in date for every operator, slinger/signaller, supervisor and Appointed Person",1],["2.2","Card category matches the machine, including size, type and lifting duties",1],["2.3","Cards checked with the card scheme, not just by eye",0],["2.4","Familiarisation on the exact make and model recorded and signed",1],["2.5","Safety critical or fitness-for-work medical in date, as the site requires",1],["2.6","Any restrictions on the medical certificate are being followed",0]]],["Machines",[["2.7","Thorough examination in date: 12 months, or 6 months if the machine lifts people",1],["2.8","Examined again after installation, a change of configuration, major repair, or damage",1],["2.9","No open defects on the report, and repairs done before their deadline",1],["2.10","Daily pre-use checks done and signed by the operator before work starts",1],["2.11","Weekly inspections recorded with no gaps",0],["2.12","Safe working load and the right load chart clearly displayed",1],["2.13","Rated capacity limiter, limit switches, alarms and emergency stops working and not overridden",1]]],["Lifting accessories",[["2.14","Thorough examination in date for every accessory: every 6 months",1],["2.15","ID and safe working load marked and readable on every item",1],["2.16","Chains and wire ropes: no stretched, bent, cracked or worn links, broken strands, kinks or corrosion",1],["2.17","Web and round slings: no cuts, burns, chemical damage or missing labels",1],["2.18","Damaged or out-of-date items taken out of use, quarantined and tagged",1],["2.19","Current colour code displayed and in use",0]]]]},{"no":3,"title":"Machine checks","secs":[["Tower crane",[["3.1","Base design checked and temporary works signed off",1],["3.2","Wind speed device working, and in-service and out-of-service limits known",1],["3.3","Left free to slew (or to maker's instructions) when out of service, with slew radius clear",1],["3.4","Overlapping cranes: coordination plan and anti-collision / zoning working",1],["3.5","Ladders and guardrails sound, base access locked",1],["3.6","Operator rescue plan and kit in place and practised",1]]],["Mobile crane, crawler crane and HIAB",[["3.7","Set up where the plan shows, clear of excavations, basements and services",1],["3.8","Outriggers / stabilisers deployed to the duty chart, on the right mats, level and supported",1],["3.9","HIAB stabilisers out both sides, or loader restricted to match, with interlocks working",1]]],["Excavator, telehandler and forklift",[["3.10","Excavator has a proper lifting point and lifting duty chart. No chains round teeth or bucket",1],["3.11","Check valves, overload warning on where required",1],["3.12","Quick hitch pin in and locked, checked at every bucket change",1],["3.13","Telehandler: right chart for the attachment, stability indicator working, approved hook for suspended loads",1],["3.14","Seat belt worn, guards in place, and people kept apart from plant",1]]],["MEWPs and hoists",[["3.15","MEWP operator holds the right IPAF (or equal) category. Harness in date and clipped on in boom types",1],["3.16","MEWP rescue plan, with trained person on the ground",1],["3.17","Hoist examined after installation and height changes",1]]],["Lifting people with a crane",[["3.18","Only where there is no safer way, with its own lift plan, trial lift, communication and rescue plan",1],["3.19","Crane, basket and accessories suitable and on 6-month examination. Basket marked and harnesses clipped on",1]]]],"intro":"Fill in only the sections for machines on site."},{"no":4,"title":"Site set-up and live lift","secs":[["Site set-up",[["4.1","Exclusion zone in place, signed and policed. Nobody working or walking under loads",1],["4.2","Public, roads and footpaths protected, with closures or licences in place",1],["4.3","Overhead power lines identified, safe distances agreed and barriers up",1],["4.4","Rail, airport or highway approvals in place where the crane or load could affect them",1],["4.5","Wind limit for the crane and each load type known. Someone named to check it and stop work",1],["4.6","Laydown areas level, clear and rated for the load",0]]],["Emergency",[["4.7","Emergency plan covers a stuck load, crane breakdown, contact with power lines and collapse",1],["4.8","Rescue at height plan does not rely only on the fire service, and has been practised",1],["4.9","Lifting incidents and near misses recorded and shared",0]]],["Watch a live lift",[["4.10","Lift supervisor present and watching the lift",1],["4.11","Load secured, balanced, free of loose items, and slung as shown in the plan",1],["4.12","Radios tested on a clear channel, or hand signals agreed. One signaller in charge",1],["4.13","Test lift just off the ground to check balance, brakes and slinging",0],["4.14","Nobody under the load or between the load and a fixed object",1],["4.15","Actual weight and radius on the indicator are inside the plan and rated capacity",1],["4.16","Load never left hanging unattended",1],["4.17","Load landed stable on bearers before the slings are taken off",0]]]],"extra":["Lift watched","Load weight","Radius","Capacity at radius","Lift plan no. / rev"]},{"no":5,"title":"Findings and actions","kind":"actions"},{"no":6,"title":"Result and sign-off","kind":"result"},{"no":7,"title":"Quick reference: what should be in date","kind":"ref"}],"front":[["Main contractor","client"],["Site / project","site"],["Audit date","date"],["Auditor (name, card no.)","auditor"],["Site contact / role","contact"],["Audit no.","ref"],["Site Appointed Person","ap"],["Lift supervisor on shift","ls"],["Wind / weather","wx"],["Cranes and machines on site","machines"]],"actSheet":5}};
+
+const AUCS_REF={tex:[['Chains, slings, shackles, eyebolts, spreader beams, other accessories','6 months','Plus pre-use check every time'],['MEWPs, passenger hoists, man-riding baskets, any machine lifting people','6 months','Includes a crane or telehandler while it is used to lift people'],['Tower, mobile, crawler and spider cranes, lorry loaders','12 months','Client or site rules may ask for 6. Tower cranes also after erection and each change of configuration'],['Excavators used for lifting, telehandlers, forklifts, goods-only hoists','12 months','6 months if used with a people platform'],['Anything under a written examination scheme','As the scheme says','Ask to see the scheme']],
+  people:[['Plant and lifting cards','Expiry printed on the card. Check it with the scheme'],['Medical for plant operators','Industry guidance is normally every 3 years. The certificate, client or main contractor may set a shorter period: use the shorter one'],['Machine familiarisation','No set expiry. Repeat for a new model, new attachment or a long gap in use']],
+  cpcs:[['Appointed Person','A61','Excavator below 10 t','A58'],['Crane / lift supervisor','A62','Excavator above 10 t','A59'],['Slinger / signaller','A40','Telescopic handler','A17'],['Tower crane','A04','Lorry loader','A36'],['Mobile crane','A60','Hoist','A20'],['Crawler crane above 10 t','A02','Compact crane','A66']],
+  cpcsNote:'NPORS, IPAF, ALLMI and other schemes use their own categories. Check what the main contractor accepts, and check endorsements on the card. Lifting with an excavator is a separate endorsement (C) on A58 and A59.',
+  keep:['In-service examination reports: keep until the next report, or 2 years, whichever is later. Accessory reports: 2 years.','A defect that is, or could soon be, a danger to people: stop using it at once. The examiner must also send the report to the enforcing authority where there is a risk of serious injury.','The completed audit may hold names, card and medical details. Share it only with those who need it and store it securely.'],
+  basis:'Based on: LOLER 1998 regulations 9 to 11 and HSE guidance, PUWER 1998, CDM 2015, BS 7121, and the Strategic Forum guide Medical Fitness to Operate Construction Plant (2018).'};
+const AUCS_HOW=['Tick Yes only if you have seen the evidence yourself. Write the certificate, card or plan number beside it.','Any No goes on the findings and actions list with an owner and a date. The app adds it for you.','Items marked STOP: if the answer is No, the lift or machine stops until it is put right. Tell the site manager and the Appointed Person straight away.'];
+const AU_PRIO={stop:1,major:2,minor:3,obs:4};
+function auCsDef(){return AUCS[auCur()?.cs?.set]}
+function auCsAll(def){const m={};def.sheets.forEach(sh=>(sh.secs||[]).forEach(([,its])=>its.forEach(it=>m[it[0]]={it,sh})));return m}
+function auCsUsed(a,sh){return a.cs.set!=='full'||!a.cs.use||a.cs.use[sh.no]!==false}
+function auCsStats(a){const def=AUCS[a.cs.set],rows=[];let T={y:0,n:0,na:0,stop:0,todo:0};
+  def.sheets.filter(sh=>sh.secs&&auCsUsed(a,sh)).forEach(sh=>{const r={no:sh.no,title:sh.title,y:0,n:0,na:0,stop:0,todo:0};sh.secs.forEach(([,its])=>its.forEach(([n,,st])=>{const v=(a.cs.ans[n]||{}).v;if(v==='y')r.y++;else if(v==='n'){r.n++;if(st)r.stop++}else if(v==='na')r.na++;else r.todo++}));
+    rows.push(r);['y','n','na','stop','todo'].forEach(k=>T[k]+=r[k])});
+  const pct=T.y+T.n?Math.round(T.y/(T.y+T.n)*100):null;const sug=T.stop?'fail':T.n?'passact':'pass';return {rows,T,pct,sug}}
+const AU_RES={pass:'Pass: no failed STOP items, only minor actions',passact:'Pass with actions: no STOP items open, actions to close by the dates on the findings list',fail:'Fail: lifting stopped in full or in part until STOP items are closed and rechecked'};
+function auCsAutoText(it){return `${it[1]}: not in order.`}
+function auCsSetAns(a,n,v){const def=AUCS[a.cs.set],m=auCsAll(def)[n];if(!m)return;const cur=a.cs.ans[n]||(a.cs.ans[n]={});const was=cur.v;cur.v=cur.v===v?'':v;
+  const ex=a.findings.find(f=>f.chk===n);
+  if(cur.v==='n'&&!ex){const t=auCsAutoText(m.it)+(cur.c?' '+cur.c:'');a.findings.push({id:'f'+Math.random().toString(36).slice(2,8),chk:n,area:`Check ${n} · ${m.sh.title}`,sev:m.it[2]?'stop':'minor',text:t,auto:t,action:'',owner:'',due:m.it[2]?todayIso():isoAdd(todayIso(),7),closed:false})}
+  else if(was==='n'&&cur.v!=='n'&&ex&&ex.text===ex.auto&&!ex.action&&!ex.owner)a.findings.splice(a.findings.indexOf(ex),1);
+  save();renderAuFind();renderAuHead();auCsSummary()}
+function auCsSummary(){const a=auCur();const box=document.getElementById('auCsSum');if(!a||!a.cs||!a.cs.set){box.innerHTML='';return}const s=auCsStats(a);
+  auPills(box,[[`${s.T.y+s.T.n+s.T.na} of ${s.T.y+s.T.n+s.T.na+s.T.todo} answered`,''],...(s.T.n?[[`${s.T.n} No`,'warn']]:[]),...(s.T.stop?[[`${s.T.stop} STOP failed`,'bad']]:[]),...(s.pct!=null?[[`Score ${s.pct}%`,s.T.stop?'bad':'ok']]:[])]);
+  document.querySelectorAll('#auCs details.cssh').forEach(d=>{const r=s.rows.find(x=>x.no===+d.dataset.no);const pl=d.querySelector('summary .pill');if(!pl)return;
+    if(!r){pl.textContent=d.classList.contains('off')?'Not used':'';pl.className='pill';return}const tot=r.y+r.n+r.na+r.todo;pl.textContent=r.stop?`${r.stop} STOP failed`:r.n?`${r.n} No · ${tot-r.todo}/${tot}`:`${tot-r.todo}/${tot}`;pl.className='pill '+(r.stop?'bad':r.n?'warn':r.todo?'':'ok')});
+  const res=document.getElementById('auCsSug');if(res)res.textContent=`Suggested from the answers: ${AU_RES[s.sug].split(':')[0]}${s.pct!=null?` (score ${s.pct}%)`:''}.`;
+  const sc=document.getElementById('auCsScore');if(sc)sc.innerHTML=auCsScoreHtml(a)}
+function auCsScoreHtml(a){const s=auCsStats(a);const e=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const acts=a.findings.filter(auActSev).length;
+  return `<table class="csscore"><thead><tr><th>Sheet</th><th class="n">Yes</th><th class="n">No</th><th class="n">N/A</th><th class="n">STOP items failed</th></tr></thead><tbody>${s.rows.map(r=>`<tr><td>${r.no} ${e(r.title)}</td><td class="n">${r.y}</td><td class="n">${r.n}</td><td class="n">${r.na}</td><td class="n">${r.stop}</td></tr>`).join('')}<tr class="tot"><td>Total</td><td class="n">${s.T.y}</td><td class="n">${s.T.n}</td><td class="n">${s.T.na}</td><td class="n">${s.T.stop}</td></tr></tbody></table><p class="hint">Score ${s.pct!=null?s.pct+'%':'-'} · ${acts} action${acts===1?'':'s'} raised · ${s.T.todo} check${s.T.todo===1?'':'s'} not answered. Score % = Yes ÷ (Yes + No) x 100, leaving out N/A. A failed STOP item means the audit cannot be a pass, whatever the score.</p>`}
+function renderAuCs(){const a=auCur(),box=document.getElementById('auCs'),sel=document.getElementById('auCsSet');box.innerHTML='';if(!a)return;
+  sel.value=a.cs&&a.cs.set||'';document.getElementById('auCsBtns').hidden=!sel.value;if(!sel.value){auCsSummary();return}
+  const def=AUCS[a.cs.set],cs=a.cs;cs.f=cs.f||{};cs.ans=cs.ans||{};cs.reg=cs.reg||{};cs.sigs=cs.sigs||{};cs.x=cs.x||{};
+  const el=(h)=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild};
+  const inp=(label,get,set,type)=>{const l=document.createElement('label');l.className='f';l.textContent=label;const i=document.createElement('input');if(type)i.type=type;i.value=get()||'';i.addEventListener('input',()=>{set(i.value);save()});l.appendChild(i);return l};
+  def.sheets.forEach(sh=>{const d=document.createElement('details');d.className='cssh';d.dataset.no=sh.no;const used=auCsUsed(a,sh);if(!used)d.classList.add('off');
+    d.innerHTML=`<summary><span class="t"></span><span class="pill"></span></summary><div class="in"></div>`;d.querySelector('.t').textContent=`Sheet ${sh.no}: ${sh.title}`;const inn=d.querySelector('.in');
+    if(cs.open&&cs.open[sh.no])d.open=true;d.addEventListener('toggle',()=>{cs.open=cs.open||{};cs.open[sh.no]=d.open;save()});
+    if(sh.no===1){const g=document.createElement('div');g.className='grid';
+      def.front.forEach(([lab,k,ty])=>{const shared=['client','site','date','ref','auditor','contact'].includes(k);g.appendChild(inp(lab,()=>shared?a[k]:cs.f[k],v=>{if(shared){a[k]=v;const o=document.querySelector(`#auEdit [data-au="${k}"]`);if(o)o.value=v;renderAuHead()}else cs.f[k]=v},ty||(k==='date'?'date':'')))});inn.appendChild(g);
+      if(cs.set==='full'){inn.appendChild(el('<div class="cssec">Sheets used on this audit</div>'));const g2=document.createElement('div');g2.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px';
+        def.sheets.filter(x=>x.no>1&&x.no<16).forEach(x=>{const l=document.createElement('label');l.className='row';l.style.gap='8px';l.innerHTML='<input type="checkbox" style="width:18px;height:18px;margin:0"><span></span>';l.querySelector('span').textContent=`${x.no} ${x.title}`;const c=l.querySelector('input');c.checked=auCsUsed(a,x);
+          c.onchange=()=>{cs.use=cs.use||{};cs.use[x.no]=c.checked;save();renderAuCs()};g2.appendChild(l)});inn.appendChild(g2)}
+      inn.appendChild(el('<div class="cssec">Independence</div>'));const ind=el(`<div class="row" style="gap:12px;flex-wrap:wrap"><span>${cs.set==='full'?'Did APX prepare or approve any lift plan being audited?':'Did APX write any of the lift plans being audited?'}</span><span class="csb"><button type="button" class="y">Yes</button><button type="button" class="na">No</button></span></div>`);
+      const [by,bn]=ind.querySelectorAll('button');const setI=v=>{cs.f.apx=cs.f.apx===v?'':v;by.setAttribute('aria-pressed',cs.f.apx==='yes');bn.setAttribute('aria-pressed',cs.f.apx==='no');wh.hidden=cs.f.apx!=='yes';save()};
+      const wh=inp('If yes, which plans? (the client may want a second Appointed Person to review them)',()=>cs.f.apxWhich,v=>cs.f.apxWhich=v);by.onclick=()=>setI('yes');bn.onclick=()=>setI('no');inn.appendChild(ind);inn.appendChild(wh);
+      by.setAttribute('aria-pressed',cs.f.apx==='yes');bn.setAttribute('aria-pressed',cs.f.apx==='no');wh.hidden=cs.f.apx!=='yes';
+      const how=el('<ul class="hint" style="margin:4px 0 0;padding-left:18px"></ul>');AUCS_HOW.concat(cs.set==='full'?['Untick Sheets 10 to 13 for machine types not on site. For a second machine of the same type, note it in the comments or run another audit.']:[]).forEach(t=>{const li=document.createElement('li');li.textContent=t;how.appendChild(li)});inn.appendChild(how)}
+    if(!used){inn.appendChild(el('<p class="empty">Not used on this audit. Tick it on Sheet 1 to fill it in.</p>'));box.appendChild(d);return}
+    if(sh.intro)inn.appendChild(el(`<p class="hint" style="margin:0"></p>`)).textContent=sh.intro;
+    if(sh.extra){const g=document.createElement('div');g.className='grid';const x=cs.x[sh.no]=cs.x[sh.no]||{};sh.extra.forEach(lab=>g.appendChild(inp(lab,()=>x[lab],v=>x[lab]=v,/expiry/i.test(lab)?'date':'')));inn.appendChild(g)}
+    (sh.secs||[]).forEach(([sec,its])=>{if(sec)inn.appendChild(el('<div class="cssec"></div>')).textContent=sec;
+      its.forEach(([n,t,st])=>{const q=el(`<div class="csq"><div class="n"></div><div class="q"></div><div class="csb"><button type="button" class="y">Yes</button><button type="button" class="n">No</button><button type="button" class="na">N/A</button></div><input class="cm" placeholder="Evidence / comments (certificate, card or plan no.)"></div>`);
+        q.querySelector('.n').textContent=n;if(st)q.querySelector('.n').appendChild(el('<span class="stop">STOP</span>'));q.querySelector('.q').textContent=t;
+        const ans=cs.ans[n]||{};const bs=q.querySelectorAll('.csb button');const paint=()=>{const v=(cs.ans[n]||{}).v;bs[0].setAttribute('aria-pressed',v==='y');bs[1].setAttribute('aria-pressed',v==='n');bs[2].setAttribute('aria-pressed',v==='na')};paint();
+        [['y',0],['n',1],['na',2]].forEach(([v,i])=>bs[i].onclick=()=>{auCsSetAns(a,n,v);paint()});
+        const cm=q.querySelector('.cm');cm.value=ans.c||'';cm.addEventListener('input',()=>{const o=cs.ans[n]||(cs.ans[n]={});o.c=cm.value;const f=a.findings.find(z=>z.chk===n);
+          if(f&&f.text===f.auto){f.auto=f.text=auCsAutoText(auCsAll(def)[n].it)+(cm.value?' '+cm.value:'');renderAuFind()}save()});
+        inn.appendChild(q)})});
+    if(sh.reg){const R=cs.reg[sh.no]=cs.reg[sh.no]||[];inn.appendChild(el('<p class="hint" style="margin:0"></p>')).textContent=sh.reg.note;
+      const w=el('<div class="csreg"><table><thead><tr></tr></thead><tbody></tbody></table></div>');const hr=w.querySelector('tr');sh.reg.cols.concat([['OK / No']]).forEach(c=>{const th=document.createElement('th');th.textContent=c[0];hr.appendChild(th)});hr.appendChild(document.createElement('th'));
+      const tb=w.querySelector('tbody');const draw=()=>{tb.innerHTML='';R.forEach((row,ri)=>{const tr=document.createElement('tr');sh.reg.cols.forEach((c,ci)=>{const td=document.createElement('td');const i=document.createElement('input');if(c[2])i.type='date';i.value=row[ci]||'';i.addEventListener('input',()=>{row[ci]=i.value;save()});td.appendChild(i);tr.appendChild(td)});
+          const td=document.createElement('td');const s2=document.createElement('select');s2.innerHTML='<option value=""></option><option value="ok">OK</option><option value="no">No</option>';s2.value=row.ok||'';s2.onchange=()=>{row.ok=s2.value;
+            const key=`R${sh.no}-${row.id}`;const ex=a.findings.find(f=>f.chk===key);if(row.ok==='no'&&!ex){const t=`${sh.title}: ${row[0]||'row '+(ri+1)} not in order.`;a.findings.push({id:'f'+Math.random().toString(36).slice(2,8),chk:key,area:`Sheet ${sh.no} · ${sh.title}`,sev:'minor',text:t,auto:t,action:'',owner:'',due:isoAdd(todayIso(),7),closed:false})}
+            else if(row.ok!=='no'&&ex&&ex.text===ex.auto&&!ex.action&&!ex.owner)a.findings.splice(a.findings.indexOf(ex),1);save();renderAuFind();renderAuHead()};td.appendChild(s2);tr.appendChild(td);
+          const td2=document.createElement('td');const x=document.createElement('button');x.className='btn small ghost';x.textContent='✕';x.setAttribute('aria-label','Remove row');x.onclick=()=>{R.splice(ri,1);save();draw()};td2.appendChild(x);tr.appendChild(td2);tb.appendChild(tr)})};draw();
+      inn.appendChild(w);const ad=el('<button class="btn small" type="button">+ Add row</button>');ad.onclick=()=>{R.push({id:Math.random().toString(36).slice(2,7)});save();draw()};inn.appendChild(ad);
+      if(sh.no===5&&S.workers&&S.workers.length){const im=el('<button class="btn small ghost" type="button">Add my workers from the Workers tab</button>');im.onclick=()=>{S.workers.filter(w=>w.name).forEach(wk=>{if(R.some(r=>r[0]===wk.name))return;const q=(wk.quals||[])[0]||{};R.push({id:Math.random().toString(36).slice(2,7),0:wk.name,1:S.biz.name||'APX Lifting Solutions Ltd',2:wk.roles||'',3:q.no||'',4:(wk.quals||[]).map(z=>z.type).filter(Boolean).join(', '),5:q.exp||''})});save();draw()};inn.appendChild(im)}}
+    if(sh.kind==='actions'){inn.appendChild(el('<p class="hint" style="margin:0">Every No you tick is added to the Findings list below this section, with a priority and due date: STOP items as Stop work (Priority 1, due today), others as Minor (Priority 3, 7 days). Add the action, owner and due date there. The PDF prints them on this sheet.</p>'));
+      const b=el('<button class="btn small" type="button">Go to findings</button>');b.onclick=()=>document.getElementById('auFind').scrollIntoView({behavior:'smooth',block:'start'});inn.appendChild(b)}
+    if(sh.kind==='result'){const sc=el('<div id="auCsScore"></div>');inn.appendChild(sc);sc.innerHTML=auCsScoreHtml(a);
+      const g=document.createElement('div');g.className='grid';g.appendChild(inp('Re-audit date',()=>cs.f.reaudit,v=>cs.f.reaudit=v,'date'));inn.appendChild(g);
+      inn.appendChild(el('<div class="cssec">Overall result</div>'));const rs=el('<div class="csres"></div>');
+      Object.entries(AU_RES).forEach(([k,t])=>{const l=document.createElement('label');l.innerHTML='<input type="radio" name="auCsRes"><span></span>';l.querySelector('span').textContent=t;const r=l.querySelector('input');r.checked=cs.result===k;r.onchange=()=>{cs.result=k;a.overall=k==='fail'?'Unsatisfactory, work stopped':k==='passact'?'Improvement required':'Satisfactory';const o=document.querySelector('#auEdit [data-au="overall"]');if(o)o.value=a.overall;save()};rs.appendChild(l)});
+      inn.appendChild(rs);inn.appendChild(el('<p class="hint" id="auCsSug" style="margin:0"></p>'));
+      const ta=el('<label class="f">Good practice seen / summary<textarea style="min-height:90px"></textarea></label>');const tt=ta.querySelector('textarea');tt.value=cs.sum||'';tt.addEventListener('input',()=>{cs.sum=tt.value;save()});inn.appendChild(ta);
+      inn.appendChild(el('<div class="cssec">Sign-off</div>'));
+      [['aud','Auditor'],['mc','Main contractor'],['ap','Site Appointed Person']].forEach(([k,lab])=>{const sg=cs.sigs[k]=cs.sigs[k]||{name:k==='aud'?a.auditor:'',date:''};const row=el('<div class="cssig"></div>');
+        row.appendChild(inp(lab+': name',()=>sg.name,v=>sg.name=v));const sb=el('<div style="display:grid;gap:4px"><span class="hint" style="margin:0">Signature</span><div class="sv"></div><button class="btn small" type="button"></button></div>');
+        const paint=()=>{const v=sb.querySelector('.sv');v.innerHTML='';if(sg.img){const im=document.createElement('img');im.src=sg.img;im.alt='Signature of '+(sg.name||lab);v.appendChild(im)}sb.querySelector('button').textContent=sg.img?'Sign again':'Sign'};paint();
+        sb.querySelector('button').onclick=async()=>{const r=k==='aud'&&S.mySig&&!sg.img?S.mySig:await openSign(`${lab}${sg.name?': '+sg.name:''}`);if(!r)return;sg.img=r.img;sg.ar=r.ar;if(!sg.date)sg.date=todayIso();save();paint();dt.querySelector('input').value=sg.date};
+        row.appendChild(sb);const dt=inp('Date',()=>sg.date,v=>sg.date=v,'date');row.appendChild(dt);inn.appendChild(row)});
+      inn.appendChild(el('<p class="hint" style="margin:0">This audit records what was seen on the day, from a sample. It does not replace a thorough examination or the site\'s own daily and weekly checks.</p>'))}
+    if(sh.kind==='ref'){const R=AUCS_REF,e=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+      inn.appendChild(el(`<div class="csref"><div class="cssec">Thorough examination intervals (LOLER)</div><table><tr><th>Equipment</th><th>Longest interval</th><th>Notes</th></tr>${R.tex.map(r=>`<tr>${r.map(c=>`<td>${e(c)}</td>`).join('')}</tr>`).join('')}</table>
+        <div class="cssec">People</div><table><tr><th>Item</th><th>What to look for</th></tr>${R.people.map(r=>`<tr>${r.map(c=>`<td>${e(c)}</td>`).join('')}</tr>`).join('')}</table>
+        <div class="cssec">Common CPCS categories</div><table><tr><th>Role / machine</th><th>Category</th><th>Role / machine</th><th>Category</th></tr>${R.cpcs.map(r=>`<tr>${r.map(c=>`<td>${e(c)}</td>`).join('')}</tr>`).join('')}</table><p class="hint">${e(R.cpcsNote)}</p>
+        <div class="cssec">Keeping the records</div><ul class="hint" style="padding-left:18px">${R.keep.map(t=>`<li>${e(t)}</li>`).join('')}</ul><p class="hint">${e(R.basis)}</p></div>`))}
+    box.appendChild(d)});
+  auCsSummary()}
+document.getElementById('auCsSet').onchange=e=>{const a=auCur();if(!a)return;const v=e.target.value;
+  if(a.cs&&a.cs.set&&a.cs.set!==v&&Object.values(a.cs.ans||{}).some(x=>x.v||x.c)&&!confirm('Switch check sheet? The answers you gave on the current sheet will be cleared. Findings already added stay in the list.')){e.target.value=a.cs.set;return}
+  if(!v){if(a.cs&&Object.values(a.cs.ans||{}).some(x=>x.v||x.c)&&!confirm('Remove the check sheet from this audit? Your answers will be cleared.')){e.target.value=a.cs.set;return}delete a.cs}
+  else a.cs={set:v,ans:{},f:{},reg:{},sigs:{},x:{},open:{1:true}};
+  if(v)log(`Audit ${a.ref}: ${AUCS[v].name} check sheets started`,S.biz.director);save();renderAuCs()};
+document.getElementById('auCsOpenAll').onclick=e=>{const ds=document.querySelectorAll('#auCs details.cssh');const open=[...ds].some(d=>!d.open);ds.forEach(d=>d.open=open);e.currentTarget.textContent=open?'Close all sheets':'Open all sheets'};
+document.getElementById('auCsPdf').onclick=async e=>{const b=e.currentTarget,msg=document.getElementById('auCsMsg'),a=auCur();if(!a||!a.cs)return;b.disabled=true;msg.className='msg';msg.textContent='Building PDF…';
+  try{const bytes=await auCsPdf(a);await saveFile(bytes,`Site_Audit_${a.cs.set==='full'?'Check_Sheets':'Brief'}_${String(a.ref).replace(/[^\w-]+/g,'_')}_${String(a.site||a.client||'').replace(/[^\w]+/g,'_').slice(0,40)}.pdf`,msg);log(`Audit ${a.ref}: check sheets PDF exported`,S.biz.director)}
+  catch(err){msg.className='msg bad';msg.textContent='Could not build the PDF: '+(err.message||err)}finally{b.disabled=false}};
+async function auCsPdf(a){const {PDFDocument,StandardFonts,rgb}=PDFLib;const doc=await PDFDocument.create();const f=await doc.embedFont(StandardFonts.Helvetica),fb=await doc.embedFont(StandardFonts.HelveticaBold);
+  const def=AUCS[a.cs.set],cs=a.cs,B=S.biz;const NAVY=rgb(.07,.16,.29),GREY=rgb(.36,.4,.47),LINE=rgb(.75,.79,.84),TINT=rgb(.92,.94,.97),RED=rgb(.72,.2,.16),GREEN=rgb(.11,.5,.27),INK=rgb(.07,.09,.12),WHITE=rgb(1,1,1);
+  let p,W,H,M=34,y,pageNo=0,curSheet=null;
+  const txt=(s,x,yy,size,font,color)=>p.drawText(clean(s),{x,y:yy,size,font:font||f,color:color||INK});
+  const rt=(s,x,yy,size,font,color)=>{s=clean(s);p.drawText(s,{x:x-tw(font||f,s,size),y:yy,size,font:font||f,color:color||INK})};
+  const wrapT=(s,size,font,maxW)=>{const out=[];clean(s||'').split('\n').forEach(par=>{let line='';par.split(' ').forEach(w=>{const t=line?line+' '+w:w;if(tw(font,t,size)>maxW&&line){out.push(line);line=w}else line=t});out.push(line)});return out};
+  const box=(x,yy,w,h,fill)=>p.drawRectangle({x,y:yy,width:w,height:h,borderColor:LINE,borderWidth:.6,color:fill||undefined});
+  const tick=(cx,cy,col)=>{p.drawLine({start:{x:cx-3.6,y:cy},end:{x:cx-1,y:cy-3},thickness:1.6,color:col||INK});p.drawLine({start:{x:cx-1,y:cy-3},end:{x:cx+4,y:cy+4},thickness:1.6,color:col||INK})};
+  const foot=()=>{txt(`${B.name||'APX Lifting Solutions Ltd'} | ${B.web||'www.apxlifting.co.uk'} | ${B.phone||'07405 778606'}`,M,18,7.5,f,GREY);rt(`${a.ref} | Rev 1 | Page ${pageNo}`,W-M,18,7.5,f,GREY)};
+  const newPage=(sh,land,cont)=>{[W,H]=land?[842,595]:[595,842];p=doc.addPage([W,H]);pageNo++;curSheet=sh;
+    p.drawRectangle({x:0,y:H-34,width:W,height:34,color:NAVY});txt(`Sheet ${sh.no}: ${sh.title}${cont?' (continued)':''}`,M,H-22,12.5,fb,WHITE);rt(B.name?'APX Lifting Solutions':'APX Lifting Solutions',W-M,H-22,9.5,fb,WHITE);foot();y=H-46};
+  const strip=(cells)=>{const tot=cells.reduce((s,c)=>s+c[2],0),k=(W-2*M)/tot;let x=M;cells.forEach(([l,v,w])=>{const ww=w*k;box(x,y-30,ww,30);txt(l,x+4,y-9,7,fb,GREY);const ls=wrapT(v||'',9.5,f,ww-8);txt(ls[0]||'',x+4,y-23,9.5);x+=ww});y-=36};
+  const siteStrip=()=>strip([['Site',a.site||a.client||'',3],['Date',dLong(a.date),1.1],['Auditor',a.auditor||'',1.6]]);
+  const para=(t,size,col,font)=>{wrapT(t,size,font||f,W-2*M).forEach(l=>{txt(l,M,y,size,font||f,col||GREY);y-=size+2.5});y-=3};
+  // check table
+  const CW=[38,0,24,24,24,170];
+  const colX=()=>{const fixed=CW[0]+CW[2]+CW[3]+CW[4]+CW[5];const w1=W-2*M-fixed;const xs=[M,M+CW[0],M+CW[0]+w1];xs.push(xs[2]+24,xs[2]+48,xs[2]+72);return {xs,w1}};
+  const thead=()=>{const {xs}=colX();p.drawRectangle({x:M,y:y-16,width:W-2*M,height:16,color:NAVY});[['No.',xs[0]+4],['Check',xs[1]+4],['Yes',xs[2]+4],['No',xs[3]+6],['N/A',xs[4]+3],['Evidence / comments',xs[5]+4]].forEach(([t,x])=>txt(t,x,y-11.5,8,fb,WHITE));y-=16};
+  const checks=sh=>{if(!sh._noStrip)siteStrip();if(sh.extra){const x=cs.x[sh.no]||{};strip(sh.extra.map((l,i)=>[l,/expiry/i.test(l)?dLong(x[l]):x[l],i===0?2.4:1.2]))}if(sh.intro)para(sh.intro,8.5);thead();const {xs,w1}=colX();
+    sh.secs.forEach(([sec,its])=>{if(sec){if(y<70){newPage(sh,false,true);siteStrip();thead()}p.drawRectangle({x:M,y:y-14,width:W-2*M,height:14,color:TINT});txt(sec,M+4,y-10,8.5,fb,NAVY);y-=14}
+      its.forEach(([n,t,st])=>{const an=cs.ans[n]||{};const tl=wrapT(t,8.8,f,w1-8),cl=wrapT(an.c||'',8,f,CW[5]-8);const h=Math.max(st?24:16,tl.length*10.5+6,cl.length*9.5+6);
+        if(y-h<40){newPage(sh,false,true);siteStrip();thead()}
+        const top=y;[xs[0],xs[1],xs[2],xs[3],xs[4],xs[5]].forEach((x,i)=>{const w=(i===5?W-M:[xs[1],xs[2],xs[3],xs[4],xs[5]][i])-x;box(x,top-h,w,h)});
+        txt(n,xs[0]+4,top-11,8.5,fb);if(st){p.drawRectangle({x:xs[0]+3,y:top-23,width:26,height:10,color:RED});txt('STOP',xs[0]+5,top-21,7,fb,WHITE)}
+        tl.forEach((l,i)=>txt(l,xs[1]+4,top-11-i*10.5,8.8));cl.forEach((l,i)=>txt(l,xs[5]+4,top-11-i*9.5,8));
+        const cy=top-h/2;if(an.v==='y')tick(xs[2]+12,cy,GREEN);if(an.v==='n')tick(xs[3]+12,cy,RED);if(an.v==='na')tick(xs[4]+12,cy,GREY);y=top-h})})};
+  const table=(sh,cols,rows,note)=>{const land=true;newPage(sh,land);siteStrip();if(note)para(note,8.5);const tot=cols.reduce((s,c)=>s+c[1],0),k=(W-2*M)/tot;
+    const hdr=()=>{let x=M;const hh=26;p.drawRectangle({x:M,y:y-hh,width:W-2*M,height:hh,color:NAVY});cols.forEach(([l,w])=>{const ls=wrapT(l,7.5,fb,w*k-6);ls.slice(0,2).forEach((s2,i)=>txt(s2,x+3,y-10-i*9,7.5,fb,WHITE));x+=w*k});y-=hh};hdr();
+    const rws=rows.length?rows:[[]];const pad=Math.max(rws.length,rows.length?0:8);for(let r=0;r<Math.max(rws.length,rows.length?rws.length:8);r++){const row=rows[r]||[];const cells=cols.map(([,w],i)=>wrapT(row[i]==null?'':String(row[i]),8,f,w*k-6));const h=Math.max(20,Math.max(...cells.map(c=>c.length))*9.5+8);
+      if(y-h<40){newPage(sh,land,true);siteStrip();hdr()}let x=M;cells.forEach((c,i)=>{const w=cols[i][1]*k;box(x,y-h,w,h);c.forEach((l,j)=>txt(l,x+3,y-11-j*9.5,8));x+=w});y-=h}};
+  for(const sh of def.sheets){
+    if(sh.no!==1&&sh.no<def.actSheet&&!auCsUsed(a,sh))continue;
+    if(sh.no===1){newPage(sh,false);const F={client:a.client,site:a.site,date:dLong(a.date),ref:a.ref,auditor:a.auditor,contact:a.contact,next:dLong(cs.f.next),...Object.fromEntries(Object.entries(cs.f).filter(([k])=>!['next'].includes(k)))};
+      if(cs.set==='full'){txt('Lifting operations, people, plant and paperwork',M,y-6,11,fb,NAVY);y-=18}
+      for(let i=0;i<def.front.length;i+=2){const pr=def.front.slice(i,i+2);strip(pr.map(([l,k])=>[l,F[k]||'',1]))}
+      if(cs.set==='full'){txt('Sheets used on this audit',M,y-8,10,fb,NAVY);y-=18;const ls=def.sheets.filter(x=>x.no>1&&x.no<18);const half=Math.ceil(ls.length/2);
+        ls.forEach((x,i)=>{const cx=i<half?M:M+(W-2*M)/2,cy=y-(i%half)*14;box(cx,cy-9,10,10);if(auCsUsed(a,x))tick(cx+5,cy-4,NAVY);txt(`${x.no} ${x.title}`,cx+16,cy-7.5,9)});y-=half*14+8}
+      txt('Independence',M,y-8,10,fb,NAVY);y-=20;const q=cs.set==='full'?'Did APX prepare or approve any lift plan being audited? If yes, say which below, so the client can decide if they want a second Appointed Person to review it.':'Did APX write any of the lift plans being audited? If yes, tell the client.';
+      const ql=wrapT(q,9,f,W-2*M-110);ql.forEach((l,i)=>txt(l,M,y-i*11,9));[['Yes','yes',W-M-90],['No','no',W-M-40]].forEach(([l,v,x])=>{box(x,y-3,10,10);if(cs.f.apx===v)tick(x+5,y+2,NAVY);txt(l,x+14,y-1,9)});y-=ql.length*11+4;
+      if(cs.f.apx==='yes'&&cs.f.apxWhich){para('Plans: '+cs.f.apxWhich,9,INK)}
+      if(cs.set==='full'){txt('How to use the sheets',M,y-8,10,fb,NAVY);y-=20;AUCS_HOW.forEach(t=>wrapT('• '+t,9,f,W-2*M).forEach(l=>{txt(l,M,y,9,f,GREY);y-=11.5}))}
+      else{y-=4;para('Tick Yes only if you have seen the evidence. Put any No on Sheet 5. If a STOP item is No, the lift or machine stops until it is put right: tell the site manager and Appointed Person straight away.',8.5)}
+      if(sh.secs)checks({...sh,extra:null,intro:null,_noStrip:1});continue}
+    if(sh.secs){newPage(sh,false);checks(sh);continue}
+    if(sh.reg){const R=cs.reg[sh.no]||[];table(sh,[['No.',.7],...sh.reg.cols.map(c=>[c[0],c[1]]),['OK',.7],['No',.7]],R.map((r,i)=>[String(i+1),...sh.reg.cols.map((c,ci)=>c[2]?dLong(r[ci]):(r[ci]||'')),r.ok==='ok'?'OK':'',r.ok==='no'?'No':'']),sh.reg.note);continue}
+    if(sh.kind==='actions'){const fs=a.findings.filter(x=>x.sev!=='good');table(sh,[['No.',.6],['Check no.',1.1],['What was found, and where',5],['Priority 1 to 4',1],['Action needed',4.2],['Owner',2],['Due date',1.4],['Closed: date',1.4]],
+        fs.map((x,i)=>[String(i+1),x.chk&&!/^R/.test(x.chk)?x.chk:(x.area||'').split(' · ')[0],x.text||'',String(AU_PRIO[x.sev]||4),x.action||'',x.owner||'',dLong(x.due),x.closed?dLong(x.closedOn):'']),
+        'Priority 1: stop now, dangerous.   Priority 2: fix within 24 hours.   Priority 3: fix within 7 days.   Priority 4: improvement, agree a date.');
+      const good=a.findings.filter(x=>x.sev==='good');if(good.length){y-=8;txt('Good practice',M,y-6,10,fb,NAVY);y-=18;good.forEach(x=>wrapT('• '+(x.area?x.area+': ':'')+x.text,9,f,W-2*M).forEach(l=>{if(y<40){newPage(sh,true,true)}txt(l,M,y,9);y-=11.5}))}continue}
+    if(sh.kind==='result'){newPage(sh,false);siteStrip();const s=auCsStats(a);txt('Score by sheet',M,y-8,11,fb,NAVY);y-=16;const cols=[['Sheet',7],['Yes',1.4],['No',1.4],['N/A',1.4],['STOP items failed',2.4]],k=(W-2*M)/13.6;
+      let x=M;cols.forEach(([l,w])=>{box(x,y-16,w*k,16,TINT);txt(l,x+4,y-11.5,8.5,fb,NAVY);x+=w*k});y-=16;
+      [...s.rows.map(r=>[`${r.no} ${r.title}`,r.y,r.n,r.na,r.stop]),['Total',s.T.y,s.T.n,s.T.na,s.T.stop]].forEach((r,ri,arr)=>{x=M;cols.forEach(([,w],i)=>{box(x,y-15,w*k,15);(i?rt:txt)(String(r[i]),i?x+w*k-6:x+4,y-11,9,ri===arr.length-1?fb:f);x+=w*k});y-=15});y-=6;
+      para('Score % = Yes ÷ (Yes + No) x 100. Leave out N/A. A failed STOP item means the audit cannot be a pass, whatever the score.',8.5);
+      strip([['Score %',s.pct!=null?s.pct+'%':'',1],['Number of actions raised',String(a.findings.filter(auActSev).length),1],['Re-audit date',dLong(cs.f.reaudit),1]]);
+      txt('Overall result',M,y-8,11,fb,NAVY);y-=22;Object.entries(AU_RES).forEach(([kk,t])=>{box(M,y-3,11,11);if(cs.result===kk)tick(M+5.5,y+2.5,NAVY);wrapT(t.replace('the findings list','Sheet '+def.actSheet),9.5,kk===cs.result?fb:f,W-2*M-20).forEach((l,i)=>txt(l,M+18,y-i*11,9.5,kk===cs.result?fb:f));y-=16});
+      y-=4;txt('Good practice seen / summary',M,y-6,10,fb,NAVY);y-=12;const sl=wrapT(cs.sum||'',9,f,W-2*M-10);const sh2=Math.max(50,sl.length*11+10);box(M,y-sh2,W-2*M,sh2);sl.forEach((l,i)=>txt(l,M+5,y-12-i*11,9));y-=sh2+10;
+      for(const [kk,lab] of [['aud','Auditor'],['mc','Main contractor'],['ap','Site Appointed Person']]){const sg=(cs.sigs||{})[kk]||{};const ws=[(W-2*M)*.38,(W-2*M)*.42,(W-2*M)*.2];
+        box(M,y-44,ws[0],44);txt(lab+': name',M+4,y-10,7.5,fb,GREY);txt(sg.name||'',M+4,y-28,10);box(M+ws[0],y-44,ws[1],44);txt('Signature',M+ws[0]+4,y-10,7.5,fb,GREY);
+        if(sg.img){try{const im=await doc.embedPng(sg.img);let w=ws[1]-12,h=w/(im.width/im.height);if(h>30){h=30;w=h*(im.width/im.height)}p.drawImage(im,{x:M+ws[0]+6,y:y-42,width:w,height:h})}catch(e){}}
+        box(M+ws[0]+ws[1],y-44,ws[2],44);txt('Date',M+ws[0]+ws[1]+4,y-10,7.5,fb,GREY);txt(dLong(sg.date),M+ws[0]+ws[1]+4,y-28,10);y-=44}
+      y-=8;para("This audit records what was seen on the day, from a sample. It does not replace a thorough examination or the site's own daily and weekly checks.",8.5);continue}
+    if(sh.kind==='ref'){newPage(sh,false);const R=AUCS_REF;const tbl=(title,cols,rows)=>{txt(title,M,y-8,10.5,fb,NAVY);y-=16;const tot=cols.reduce((s,c)=>s+c[1],0),k=(W-2*M)/tot;let x=M;cols.forEach(([l,w])=>{box(x,y-15,w*k,15,TINT);txt(l,x+4,y-11,8,fb,NAVY);x+=w*k});y-=15;
+        rows.forEach(r=>{const cells=r.map((c,i)=>wrapT(c,8.5,f,cols[i][1]*k-8));const h=Math.max(...cells.map(c=>c.length))*10+6;x=M;cells.forEach((c,i)=>{box(x,y-h,cols[i][1]*k,h);c.forEach((l,j)=>txt(l,x+4,y-10-j*10,8.5));x+=cols[i][1]*k});y-=h});y-=10};
+      tbl('Thorough examination intervals (LOLER)',[['Equipment',3],['Longest interval',1.3],['Notes',3]],R.tex);tbl('People',[['Item',2],['What to look for',5]],R.people);tbl('Common CPCS categories',[['Role / machine',3],['Category',1],['Role / machine',3],['Category',1]],R.cpcs);
+      para(R.cpcsNote,8.5);txt('Keeping the records',M,y-8,10.5,fb,NAVY);y-=20;R.keep.forEach(t=>wrapT('• '+t,8.5,f,W-2*M).forEach(l=>{txt(l,M,y,8.5);y-=10.5}));y-=4;para(R.basis,7.5)}
+  }
+  doc.setTitle(clean(`Site lifting audit ${a.ref}`));doc.setAuthor(clean(B.name||''));return doc.save()}
+
 /* ---------- site audits and audit calendar ---------- */
 const AU_TYPES=['Lifting operations audit','Crane set-up inspection','LOLER / lifting equipment check','AP site visit','Lift plan review visit','Briefing / toolbox talk','Other'];
 const AU_SEV=[['obs','Observation',''],['minor','Minor non-conformance','warn'],['major','Major non-conformance','bad'],['stop','Stop work','bad'],['good','Good practice','ok']];
@@ -2803,7 +3093,7 @@ function renderAuHead(){const a=auCur();if(!a)return;const [st,cls]=auState(a);c
 function renderAuEdit(){const a=auCur(),ed=document.getElementById('auEdit');ed.hidden=!a;document.getElementById('auNone').hidden=!!a;if(!a)return;
   ed.querySelectorAll('[data-au]').forEach(el=>{el.value=a[el.dataset.au]??''});
   const dl=document.getElementById('auAreas');if(!dl.options.length)AU_AREAS.forEach(t=>{const o=document.createElement('option');o.value=t;dl.appendChild(o)});
-  document.getElementById('auDone').hidden=a.status==='done';renderAuHead();renderAuFind()}
+  document.getElementById('auDone').hidden=a.status==='done';renderAuHead();renderAuFind();renderAuCs()}
 function renderAuFind(){const a=auCur(),box=document.getElementById('auFind');box.innerHTML='';if(!a)return;
   if(!a.findings.length)box.innerHTML='<p class="empty">No findings yet. Add anything you saw: issues, observations and good practice.</p>';
   a.findings.forEach((fd,i)=>{const [,,cls]=auSev(fd.sev);const el=document.createElement('div');el.className='aufind '+cls+(fd.closed?' closed':'');
@@ -3865,6 +4155,299 @@ async function drawExpReport(doc,L,f,fb,withRc,msg){const {rgb,PDFDocument}=PDFL
       const im=await doc.embedJpg(bytes);p=doc.addPage([W,H]);p.drawRectangle({x:0,y:H-36,width:W,height:36,color:NAVY});txt(label,M,H-23,10,fb,rgb(1,1,1));const aw=CW,ah=H-60-M;const sc=Math.min(aw/im.width,ah/im.height,1.5);p.drawImage(im,{x:(W-im.width*sc)/2,y:H-48-im.height*sc,width:im.width*sc,height:im.height*sc})}}
     if(miss.length){page('RECEIPTS NOT INCLUDED');miss.forEach(s=>{txt('- '+s+' (not on this device)',M,y,9);y-=13})}}
   foot()}
+
+/* ---------- sign documents (e-signature) ---------- */
+const ES={mode:'sig',sel:-1,meta:[],rendered:''};
+const esDoc=()=>S.esign.docs.find(d=>d.id===S.esign.cur);
+const esMe=()=>({id:'me',name:S.biz.director||'Andrej Peles',role:`Director, ${S.biz.name||'APX Lifting Solutions Ltd'}`,email:S.biz.email||'',me:true});
+const esNow=()=>new Date().toISOString();
+const esFmt=t=>{if(!t)return '';const d=new Date(t);return d.toLocaleDateString('en-GB')+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'})};
+function esEv(d,what,who){(d.events=d.events||[]).push({t:esNow(),what,who:who||''})}
+function esDevice(){const u=navigator.userAgent;return /Android/.test(u)?'Android device':/Windows/.test(u)?'Windows PC':/iPhone|iPad/.test(u)?'iOS device':/Mac/.test(u)?'Mac':'Device'}
+async function esImport(file){const msg=document.getElementById('esLibMsg');msg.className='msg';msg.textContent='Importing…';
+  try{const isPdf=file.type==='application/pdf'||/\.pdf$/i.test(file.name);let bytes,name=file.name;
+    if(isPdf){bytes=new Uint8Array(await file.arrayBuffer());const t=await PDFLib.PDFDocument.load(bytes,{ignoreEncryption:true});t.getPageCount()}
+    else if(/^image\//.test(file.type)||/\.(png|jpe?g|webp|gif|bmp)$/i.test(file.name)){const r=await imgToJpeg(file,2400);const doc=await PDFLib.PDFDocument.create();const im=await doc.embedJpg(new Uint8Array(await r.blob.arrayBuffer()));
+      const land=r.w>r.h,W=land?842:595,H=land?595:842,k=Math.min((W-40)/r.w,(H-40)/r.h);const pg=doc.addPage([W,H]);pg.drawImage(im,{x:(W-r.w*k)/2,y:(H-r.h*k)/2,width:r.w*k,height:r.h*k});bytes=await doc.save();name=name.replace(/\.[^.]+$/,'')+'.pdf'}
+    else throw new Error('Only PDF, JPG or PNG files can be imported.');
+    const id='es'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);const seq=S.esign.seq||1;S.esign.seq=seq+1;
+    await fileDB.put('esign-'+id,new Blob([bytes],{type:'application/pdf'}));
+    const d={id,ref:'APX-SIGN-'+String(seq).padStart(4,'0'),name,created:esNow(),status:'draft',items:[],signers:[esMe()],events:[],hash:await sha(bytes)};
+    esEv(d,`Document imported: ${name}`,S.biz.director||'');S.esign.docs.push(d);S.esign.cur=id;log(`Document imported for signing: ${name}`,S.biz.director||'');save();msg.textContent='';await esOpen(id)}
+  catch(e){msg.className='msg bad';msg.textContent=/encrypt|password/i.test(String(e))?'That PDF is password-protected. Remove the password and try again.':(e.message||'Could not import that file.')}}
+document.getElementById('esIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)await esImport(f)};
+function esRenderList(){const box=document.getElementById('esList');box.innerHTML='';
+  if(!S.esign.docs.length){box.innerHTML='<p class="empty">No documents yet. Import a PDF or photo to start.</p>';return}
+  S.esign.docs.slice().reverse().forEach(d=>{const r=document.createElement('div');r.className='person';const others=d.signers.filter(x=>!x.me).map(x=>x.name);
+    r.innerHTML=`<div class="who"><b></b><small></small></div><div class="row"><span class="pill"></span><button class="btn small">Open</button><button class="btn small ghost">Download signed</button><button class="btn small ghost" style="color:var(--bad)">Delete</button></div>`;
+    r.querySelector('b').textContent=`${d.ref} · ${d.name}`;
+    r.querySelector('small').textContent=`Imported ${esFmt(d.created)}${others.length?' · signers: '+others.join(', '):''}${d.status==='signed'?' · completed '+esFmt(d.completed):''}`;
+    const pill=r.querySelector('.pill');pill.textContent=d.status==='signed'?'Completed':'Draft';pill.className='pill '+(d.status==='signed'?'ok':'warn');
+    const [op,dl,del]=r.querySelectorAll('button');dl.hidden=d.status!=='signed';
+    op.onclick=()=>esOpen(d.id);
+    dl.onclick=async()=>{const b=await fileDB.get('esign-out-'+d.id);if(!b){alert('The signed copy is not on this device. Open the document and finish it again.');return}await saveFile(new Uint8Array(await b.arrayBuffer()),esOutName(d),document.getElementById('esLibMsg'))};
+    del.onclick=async()=>{if(!confirm(`Delete ${d.name} and its signatures from this app? This can't be undone. Copies you have already exported are not affected.`))return;
+      S.esign.docs=S.esign.docs.filter(x=>x.id!==d.id);if(S.esign.cur===d.id)S.esign.cur='';try{await fileDB.del('esign-'+d.id);await fileDB.del('esign-out-'+d.id)}catch(e){}log(`Signing document deleted: ${d.name}`,S.biz.director||'');save();esShow()};
+    box.appendChild(r)})}
+const esOutName=d=>`${d.name.replace(/\.pdf$/i,'').replace(/[^\w-]+/g,'_')}_SIGNED.pdf`;
+function esShow(){const d=esDoc();document.getElementById('esLibCard').hidden=!!d;document.getElementById('esEditor').hidden=!d;esRenderList();if(d)esOpen(d.id)}
+async function esOpen(id){S.esign.cur=id;save();const d=esDoc();if(!d)return esShow();document.getElementById('esLibCard').hidden=true;document.getElementById('esEditor').hidden=false;
+  document.getElementById('esTitle').textContent=`${d.ref} · ${d.name}`;esSignersUI();esModeUI();await esRenderPages();window.scrollTo({top:0})}
+function esLocked(){const d=esDoc();return d&&d.status==='signed'}
+function esSignersUI(){const d=esDoc(),box=document.getElementById('esSigners');box.innerHTML='';const st=document.getElementById('esStatus');
+  st.textContent=d.status==='signed'?'Completed '+esFmt(d.completed):'Draft';st.className='pill '+(d.status==='signed'?'ok':'warn');
+  d.signers.forEach(sg=>{const n=d.items.filter(i=>i.signer===sg.id&&(i.type==='sig'||i.type==='init')).length;const r=document.createElement('div');r.className='person';
+    r.innerHTML=`<div class="who"><b></b><small></small></div><div class="row"><span class="pill"></span>${sg.me?'':'<button class="btn small ghost" style="color:var(--bad)">Remove</button>'}</div>`;
+    r.querySelector('b').textContent=sg.name+(sg.me?' (you)':'');r.querySelector('small').textContent=[sg.role,sg.email].filter(Boolean).join(' · ');
+    const pl=r.querySelector('.pill');pl.textContent=n?`Signed ${n}×${sg.signedAt?' · '+esFmt(sg.signedAt):''}`:'Not signed yet';pl.className='pill '+(n?'ok':'warn');
+    const rm=r.querySelector('button');if(rm)rm.onclick=()=>{if(esLocked())return;if(d.items.some(i=>i.signer===sg.id)&&!confirm(`Remove ${sg.name} and everything placed for them?`))return;d.items=d.items.filter(i=>i.signer!==sg.id);d.signers=d.signers.filter(x=>x.id!==sg.id);esEv(d,`Signer removed: ${sg.name}`);save();esSignersUI();esDrawAnns()};
+    box.appendChild(r)});
+  const who=document.getElementById('esWho'),cur=who.value;who.innerHTML='';d.signers.forEach(sg=>{const o=document.createElement('option');o.value=sg.id;o.textContent=sg.name+(sg.me?' (you)':'');who.appendChild(o)});who.value=d.signers.some(x=>x.id===cur)?cur:'me';
+  const lock=esLocked();['esAddRow','esSnAdd','esBar'].forEach(i=>{const el=document.getElementById(i);el.querySelectorAll&&el.querySelectorAll('input,select,button').forEach(x=>{if(x.id!=='esClose'&&x.id!=='esFinish')x.disabled=lock})});
+  document.getElementById('esSnAdd').disabled=lock;const fin=document.getElementById('esFinish');fin.textContent=lock?'Edit again (new signed copy)':'Finish & export signed PDF'}
+document.getElementById('esSnAdd').onclick=()=>{const d=esDoc(),n=document.getElementById('esSnName'),ro=document.getElementById('esSnRole'),em=document.getElementById('esSnEmail');if(!n.value.trim()){n.focus();return}
+  const sg={id:'s'+Math.random().toString(36).slice(2,7),name:n.value.trim(),role:ro.value.trim(),email:em.value.trim()};d.signers.push(sg);esEv(d,`Signer added: ${sg.name}${sg.role?' ('+sg.role+')':''}`);n.value=ro.value=em.value='';save();esSignersUI();document.getElementById('esWho').value=sg.id};
+function esModeUI(){document.querySelectorAll('#esModes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===ES.mode));document.getElementById('esTextRow').hidden=ES.mode!=='text';
+  document.querySelectorAll('#esPages .pg').forEach(p=>p.classList.toggle('placing',ES.mode!=='off'&&!esLocked()))}
+document.querySelectorAll('#esModes button').forEach(b=>b.onclick=()=>{ES.mode=b.dataset.m;esModeUI()});
+document.getElementById('esReMine').onclick=async()=>{const r=await openSign('Your signature');if(r){S.mySig=r;save()}};
+document.getElementById('esClose').onclick=()=>{S.esign.cur='';save();esShow()};
+async function esRenderPages(){const d=esDoc(),box=document.getElementById('esPages');box.innerHTML='<p class="empty">Rendering…</p>';ES.sel=-1;
+  if(!pdfjs){box.innerHTML='<p class="empty">The PDF viewer didn’t load.</p>';return}
+  const b=await fileDB.get('esign-'+d.id);if(!b){box.innerHTML='<p class="empty">The original file is missing from this device. Import it again.</p>';return}
+  try{const doc=await pdfjs.getDocument({data:new Uint8Array(await b.arrayBuffer())}).promise;box.innerHTML='';ES.meta=[];
+    for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i);const vp1=pg.getViewport({scale:1});const wrap=document.createElement('div');wrap.className='pg';wrap.dataset.page=i-1;box.appendChild(wrap);
+      const cssW=Math.min(wrap.clientWidth||600,900);const vp=pg.getViewport({scale:cssW/vp1.width*(window.devicePixelRatio||1)});const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;wrap.appendChild(c);
+      await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;const n=document.createElement('span');n.className='pgno';n.textContent=`${i} / ${doc.numPages}`;wrap.appendChild(n);
+      wrap.addEventListener('click',esTap);ES.meta.push({w:vp1.width,h:vp1.height})}
+    esModeUI();esDrawAnns()}catch(e){box.innerHTML='<p class="empty">Couldn’t open that PDF.</p>'}}
+const esIsImg=it=>it.type==='sig'||it.type==='init';
+function esPlace(a,it,W){a.style.left=it.fx*100+'%';a.style.top=it.fy*100+'%';if(esIsImg(it))a.style.width=it.fw*100+'%';else a.style.fontSize=(it.fs*W)+'px'}
+function esScale(it,start,k){if(esIsImg(it))it.fw=Math.min(.9,Math.max(.03,start*k));else it.fs=Math.min(.2,Math.max(.006,start*k))}
+function esDrawAnns(){const d=esDoc();if(!d)return;const box=document.getElementById('esPages');box.querySelectorAll('.ann').forEach(a=>a.remove());if(ES.sel>=d.items.length)ES.sel=-1;
+  box.classList.toggle('editing',ES.sel>=0);const lock=esLocked();
+  d.items.forEach((it,idx)=>{const wrap=box.querySelector(`.pg[data-page="${it.page}"]`);if(!wrap)return;const sg=d.signers.find(x=>x.id===it.signer);
+    const a=document.createElement('div');a.className='ann'+(idx===ES.sel?' sel':'');a.tabIndex=0;
+    if(esIsImg(it)){a.innerHTML='<img alt="" draggable="false">';a.firstChild.src=it.img;a.firstChild.alt=(it.type==='init'?'Initials':'Signature')+(sg?' of '+sg.name:'')}else a.textContent=it.type==='tick'?'✓':it.text;
+    if(sg&&!sg.me&&!lock){const w=document.createElement('span');w.className='who';w.textContent=sg.name;a.appendChild(w)}
+    esPlace(a,it,wrap.clientWidth);
+    if(!lock){let drag=null;
+      const select=()=>{if(ES.sel===idx)return;ES.sel=idx;esDrawAnns();const n=box.querySelectorAll('.ann')[idx];n&&n.focus({preventScroll:true})};
+      a.addEventListener('pointerdown',e=>{e.stopPropagation();if(e.target.classList.contains('del'))return;if(ES.sel!==idx){ES.sel=idx;box.querySelectorAll('.ann.sel').forEach(x=>{x.classList.remove('sel');x.querySelectorAll('.h,.del').forEach(n=>n.remove())});a.classList.add('sel');addCtl();box.classList.add('editing')}
+        a.setPointerCapture(e.pointerId);const r=wrap.getBoundingClientRect();drag=e.target.classList.contains('h')?{m:'r',x:e.clientX,size:esIsImg(it)?it.fw:it.fs,w:a.getBoundingClientRect().width}:{m:'m',x:e.clientX,y:e.clientY,fx:it.fx,fy:it.fy,rw:r.width,rh:r.height}});
+      a.addEventListener('pointermove',e=>{if(!drag)return;if(drag.m==='m'){it.fx=Math.min(.98,Math.max(0,drag.fx+(e.clientX-drag.x)/drag.rw));it.fy=Math.min(.98,Math.max(0,drag.fy+(e.clientY-drag.y)/drag.rh))}else esScale(it,drag.size,Math.max(.1,(drag.w+e.clientX-drag.x)/drag.w));esPlace(a,it,wrap.clientWidth)});
+      const end=()=>{if(drag){drag=null;save()}};a.addEventListener('pointerup',end);a.addEventListener('pointercancel',end);a.addEventListener('click',e=>e.stopPropagation());
+      a.addEventListener('keydown',e=>{if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();del()}else if('+=-'.includes(e.key)){e.preventDefault();esScale(it,esIsImg(it)?it.fw:it.fs,e.key==='-'?1/1.1:1.1);esPlace(a,it,wrap.clientWidth);save()}else if(e.key==='Escape'){ES.sel=-1;esDrawAnns()}});
+      a.addEventListener('focus',()=>{if(ES.sel!==idx)select()});
+      function del(){d.items.splice(idx,1);if(esIsImg(it))esEv(d,`${it.type==='init'?'Initials':'Signature'} removed from page ${it.page+1}`,sg?sg.name:'');ES.sel=-1;save();esSignersUI();esDrawAnns()}
+      function addCtl(){const h=document.createElement('span');h.className='h';const x=document.createElement('button');x.className='del';x.type='button';x.textContent='✕';x.setAttribute('aria-label','Delete');x.addEventListener('pointerdown',ev=>ev.stopPropagation());x.onclick=ev=>{ev.stopPropagation();del()};a.append(h,x)}
+      if(idx===ES.sel)addCtl()}
+    wrap.appendChild(a)})}
+async function esTap(e){const d=esDoc();if(!d||esLocked())return;if(e.target.closest('.ann'))return;if(ES.sel>=0){ES.sel=-1;esDrawAnns();return}if(ES.mode==='off')return;
+  const wrap=e.currentTarget,r=wrap.getBoundingClientRect();const fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;const page=+wrap.dataset.page;
+  const sg=d.signers.find(x=>x.id===document.getElementById('esWho').value)||d.signers[0];const m=ES.meta[page];
+  if(ES.mode==='sig'||ES.mode==='init'){const ini=ES.mode==='init';let s;
+    if(sg.me){s=ini?S.myInit:S.mySig;if(!s){s=await openSign(ini?'Your initials':'Your signature');if(!s)return;if(ini)S.myInit=s;else S.mySig=s}}
+    else{s=await openSign(`${ini?'Initials':'Signature'} of ${sg.name}${sg.role?', '+sg.role:''}`);if(!s)return}
+    const fw=ini?0.09:0.22;const at=esNow();d.items.push({page,type:ES.mode,img:s.img,ar:s.ar,signer:sg.id,at,fx:Math.max(0,fx-fw/2),fy:Math.max(0,fy-(fw*m.w/s.ar)/m.h/2),fw});
+    if(!sg.signedAt)sg.signedAt=at;esEv(d,`${ini?'Initials':'Signature'} drawn and placed on page ${page+1} (${esDevice()})`,sg.name)}
+  else if(ES.mode==='name')d.items.push({page,type:'name',text:sg.name,signer:sg.id,fx,fy:fy-0.008,fs:0.019});
+  else if(ES.mode==='date')d.items.push({page,type:'date',text:new Date().toLocaleDateString('en-GB'),signer:sg.id,fx,fy:fy-0.008,fs:0.019});
+  else if(ES.mode==='text'){const t=document.getElementById('esText').value.trim();if(!t){document.getElementById('esText').focus();return}d.items.push({page,type:'text',text:t,signer:sg.id,fx,fy:fy-0.008,fs:0.019})}
+  else if(ES.mode==='tick')d.items.push({page,type:'tick',signer:sg.id,fx:fx-0.01,fy:fy-0.012,fs:0.03});
+  save();esSignersUI();esDrawAnns()}
+document.getElementById('esFinish').onclick=async e=>{const d=esDoc(),msg=document.getElementById('esMsg'),b=e.currentTarget;
+  if(esLocked()){if(!confirm('Reopen this document for editing? The signed copy you already exported stays as it is. Finishing again makes a new signed copy.'))return;d.status='draft';esEv(d,'Reopened for editing');save();esSignersUI();esModeUI();esDrawAnns();return}
+  const unsigned=d.signers.filter(sg=>!d.items.some(i=>i.signer===sg.id&&i.type==='sig'));
+  if(!d.items.some(i=>i.type==='sig')){msg.className='msg bad';msg.textContent='Place at least one signature first.';return}
+  if(unsigned.length&&!confirm(`${unsigned.map(x=>x.name).join(', ')} ${unsigned.length>1?'have':'has'} not signed yet. Finish anyway?`))return;
+  b.disabled=true;msg.className='msg';msg.textContent='Building signed PDF…';
+  try{const {PDFDocument,StandardFonts,rgb}=PDFLib;const src=new Uint8Array(await (await fileDB.get('esign-'+d.id)).arrayBuffer());
+    const doc=await PDFDocument.load(src,{ignoreEncryption:true});const f=await doc.embedFont(StandardFonts.Helvetica),fb=await doc.embedFont(StandardFonts.HelveticaBold);
+    const pages=doc.getPages();const INK=rgb(.04,.12,.29);
+    for(const it of d.items){const pg=pages[it.page];if(!pg)continue;const {width:pw,height:ph}=pg.getSize();
+      if(esIsImg(it)){const im=await doc.embedPng(it.img);const w=it.fw*pw,h=w/(im.width/im.height);pg.drawImage(im,{x:it.fx*pw,y:ph-it.fy*ph-h,width:w,height:h})}
+      else{const size=it.fs*pw;pg.drawText(it.type==='tick'?'X':clean(it.text),{x:it.fx*pw,y:ph-it.fy*ph-size*.82,size,font:it.type==='tick'?fb:f,color:INK})}}
+    d.completed=esNow();esEv(d,`Completed and signed PDF created (${esDevice()})`,S.biz.director||'');
+    await esCertificate(doc,d,f,fb,pages.length);
+    doc.setTitle(clean(d.name.replace(/\.pdf$/i,'')+' (signed)'));doc.setAuthor(clean(S.biz.name||''));doc.setModificationDate(new Date());
+    const out=await doc.save();d.outHash=await sha(out);d.status='signed';await fileDB.put('esign-out-'+d.id,new Blob([out],{type:'application/pdf'}));
+    log(`Document signed: ${d.name} (${d.signers.map(x=>x.name).join(', ')})`,S.biz.director||'');save();esSignersUI();esModeUI();esDrawAnns();
+    await saveFile(out,esOutName(d),msg);if(msg.className!=='msg bad'){msg.className='msg ok';msg.textContent=`Signed copy saved. Fingerprint (SHA-256) ${d.outHash.slice(0,16)}…  `+msg.textContent}}
+  catch(err){msg.className='msg bad';msg.textContent='Could not build the signed PDF: '+(err.message||err)}finally{b.disabled=false}};
+async function esCertificate(doc,d,f,fb,nPages){const {rgb}=PDFLib;const W=595,H=842,M=44,CW=W-2*M;const NAVY=rgb(.07,.16,.29),GREY=rgb(.38,.42,.48),LINE=rgb(.82,.85,.89),SOFT=rgb(.95,.96,.98),WHITE=rgb(1,1,1);
+  let p,y;let logo=null;try{logo=await doc.embedJpg(Uint8Array.from(atob(APX_LOGO_JPG),c=>c.charCodeAt(0)))}catch(e){}
+  const txt=(s,x,yy,size,font,color)=>p.drawText(clean(s),{x,y:yy,size,font:font||f,color:color||rgb(.07,.09,.12)});
+  const wrapT=(s,size,font,maxW)=>{const out=[];clean(s).split('\n').forEach(par=>{let line='';par.split(' ').forEach(w=>{const t=line?line+' '+w:w;if(tw(font,t,size)>maxW&&line){out.push(line);line=w}else line=t});out.push(line)});return out};
+  const page=()=>{p=doc.addPage([W,H]);p.drawRectangle({x:0,y:H-80,width:W,height:80,color:NAVY});let hx=M;if(logo){p.drawImage(logo,{x:M-4,y:H-74,width:68,height:68});hx=M+76}
+    txt('SIGNING CERTIFICATE',hx,H-40,20,fb,WHITE);txt(`${d.ref}  |  ${S.biz.name||''}`,hx,H-58,9.5,f,rgb(.82,.86,.92));y=H-108};
+  const need=h=>{if(y-h<60)page()};
+  const kv=(k,v)=>{const ls=wrapT(v||'-',9.5,f,CW-150);need(ls.length*12+6);txt(k,M,y,9,fb,GREY);ls.forEach((l,i)=>txt(l,M+150,y-i*12,9.5));y-=ls.length*12+6};
+  const head=t=>{need(40);y-=8;txt(t.toUpperCase(),M,y,9,fb,NAVY);p.drawLine({start:{x:M,y:y-5},end:{x:W-M,y:y-5},thickness:.8,color:NAVY});y-=20};
+  page();head('Document');kv('Document',d.name);kv('Reference',d.ref);kv('Pages',`${nPages} (plus this certificate)`);kv('Imported',esFmt(d.created));kv('Completed',esFmt(d.completed));kv('Original file SHA-256',d.hash);kv('Prepared by',`${S.biz.director||''}, ${S.biz.name||''}`);
+  head('Signers');
+  for(const sg of d.signers){const its=d.items.filter(i=>i.signer===sg.id);const sigs=its.filter(i=>i.type==='sig'),inits=its.filter(i=>i.type==='init');const first=sigs[0]||inits[0];
+    need(96);const top=y;p.drawRectangle({x:M,y:y-82,width:CW,height:90,color:SOFT,borderColor:LINE,borderWidth:.6});
+    txt(sg.name,M+10,y-6,11,fb);let yy=y-20;[sg.role,sg.email].filter(Boolean).forEach(l=>{txt(l,M+10,yy,9,f,GREY);yy-=12});
+    txt(sigs.length||inits.length?`Signed ${esFmt(sg.signedAt)}`:'Did not sign',M+10,yy-2,9,fb,sigs.length||inits.length?rgb(.11,.5,.27):rgb(.72,.2,.16));yy-=14;
+    txt(`${sigs.length} signature${sigs.length===1?'':'s'}, ${inits.length} initial${inits.length===1?'':'s'}${sigs.length?' on page '+[...new Set(sigs.map(i=>i.page+1))].join(', '):''}`,M+10,yy-2,8.5,f,GREY);
+    txt('Method: drawn by hand on the signing device',M+10,yy-14,8.5,f,GREY);
+    if(first){const im=await doc.embedPng(first.img);const bw=150,bh=56;let w=bw,h=w/(im.width/im.height);if(h>bh){h=bh;w=h*(im.width/im.height)}p.drawImage(im,{x:W-M-10-w,y:top-76+(bh-h)/2+6,width:w,height:h})}
+    y=top-100}
+  head('Event log');
+  (d.events||[]).forEach(ev=>{const ls=wrapT(ev.what+(ev.who?`  (${ev.who})`:''),8.5,f,CW-125);need(ls.length*11+4);txt(esFmt(ev.t),M,y,8,f,GREY);ls.forEach((l,i)=>txt(l,M+125,y-i*11,8.5));y-=ls.length*11+4});
+  y-=10;const note=`Each signature and initial was drawn by hand on the device and time-stamped when it was captured. The SHA-256 fingerprint above identifies the original document before signing. ${S.biz.name||'The issuer'} keeps the fingerprint of the completed file, so any later change to this signed copy can be detected. Electronic signatures are valid in England and Wales under the Electronic Communications Act 2000 and UK eIDAS.`;
+  const ls=wrapT(note,8.5,f,CW);need(ls.length*11+6);ls.forEach(l=>{txt(l,M,y,8.5,f,GREY);y-=11})}
+
+/* ---------- CIS pay slips (payment and deduction statements) ---------- */
+const CIS_RATE={'20':.2,'30':.3,gross:0};
+function cisTaxMonth(iso){if(!iso)return '';const [y,m,d]=iso.split('-').map(Number);let Y=y,M=m;if(d>5){M++;if(M>12){M=1;Y++}}return `${Y}-${pad2(M)}-05`}
+function cisTaxYear(iso){if(!iso)return '';const [y,m,d]=iso.split('-').map(Number);const s=(m>4||(m===4&&d>=6))?y:y-1;return `${s}/${String(s+1).slice(2)}`}
+function cisTaxYearStart(iso){const s=parseInt(cisTaxYear(iso));return `${s}-04-06`}
+function newCisSlip(){const y=new Date().getFullYear();return {id:'c'+Math.random().toString(36).slice(2,8),no:'',workerId:'',name:'',trading:'',utr:'',ver:'',rate:'20',address:'',payDate:todayIso(),periodEnd:tsSunday?isoAdd(tsSunday(),-7):todayIso(),site:'',lines:[{desc:'',qty:'',unit:'day',rate:'',mat:false}],vatReg:false}}
+const cisD=()=>{if(!S.cis.draft)S.cis.draft=newCisSlip();return S.cis.draft};
+const r2c=n=>Math.round((n+Number.EPSILON)*100)/100;
+function cisTotals(c){let lab=0,mat=0;(c.lines||[]).forEach(l=>{const a=r2c((parseFloat(String(l.qty).replace(/,/g,''))||0)*(parseFloat(String(l.rate).replace(/[£,]/g,''))||0));if(l.mat)mat+=a;else lab+=a});lab=r2c(lab);mat=r2c(mat);
+  const rate=CIS_RATE[c.rate]??.2;const ded=Math.floor(r2c(lab*rate)*100+1e-6)/100;/* HMRC: round the deduction down to the nearest penny */
+  return {lab,mat,gross:r2c(lab+mat),rate,ded,net:r2c(lab+mat-ded)}}
+const cisKey=c=>(String(c.utr||'').replace(/\s/g,'')||String(c.name||'').trim().toLowerCase());
+function cisYtd(c){const key=cisKey(c),ty=cisTaxYear(c.payDate);const all=S.cis.list.filter(x=>x.id!==c.id).concat([c]);let g=0,d=0,m=0;
+  all.filter(x=>cisKey(x)===key&&cisTaxYear(x.payDate)===ty&&(x.payDate<c.payDate||(x.payDate===c.payDate&&(x.id===c.id||String(x.no)<String(c.no||'~'))))).forEach(x=>{const t=cisTotals(x);g+=t.gross;d+=t.ded;m+=t.mat});
+  return {gross:r2c(g),ded:r2c(d),mat:r2c(m),ty}}
+function cisFromWorker(c,w){Object.assign(c,{workerId:w.id,name:w.name||'',trading:w.trading||'',utr:w.utr||'',ver:w.cisRef||'',rate:w.cis==='gross'?'gross':w.cis==='30'?'30':'20',address:w.address||'',vatReg:w.vat==='yes'});
+  if(c.lines.length===1&&!c.lines[0].desc&&!c.lines[0].qty&&w.day){c.lines[0]={desc:`${(w.roles||'Lifting operations').split(',')[0].trim()}: day rate`,qty:'',unit:'day',rate:String(w.day),mat:false}}}
+function cisGaps(c){const g=[];const t=cisTotals(c);if(!c.name)g.push('subcontractor name');if(!c.utr)g.push('UTR');if(c.rate==='30'&&!c.ver)g.push('verification number (needed at the 30% rate)');if(!c.payDate)g.push('pay date');if(!(t.gross>0))g.push('at least one line with an amount');if(!S.biz.payeRef)g.push('your employer PAYE reference (top of this tab)');return g}
+function renderCisLines(){const c=cisD(),box=document.getElementById('cisLines');box.innerHTML='';
+  if(!c.lines.length)box.innerHTML='<p class="empty">No lines yet. Add a line or fill from timesheets.</p>';
+  c.lines.forEach((l,i)=>{const r=document.createElement('div');r.className='ln';
+    r.innerHTML=`<input class="d" aria-label="Description"><input class="mono" inputmode="decimal" aria-label="Units"><select aria-label="Unit"><option>day</option><option>half day</option><option>hour</option><option>shift</option><option>week</option><option>item</option><option>lump sum</option></select><input class="mono" inputmode="decimal" aria-label="Rate in pounds" placeholder="0.00"><span class="amt"></span><label class="lab"><input type="checkbox" aria-label="Materials, no deduction"><span>Materials</span></label><button class="btn small ghost" aria-label="Remove line">✕</button>`;
+    const [d,qy,u,rt,cb]=r.querySelectorAll('input,select');d.value=l.desc||'';qy.value=l.qty||'';u.value=l.unit||'day';rt.value=l.rate||'';cb.checked=!!l.mat;
+    const amt=r.querySelector('.amt');const setA=()=>{amt.textContent=money(r2c((parseFloat(qy.value)||0)*(parseFloat(String(rt.value).replace(/[£,]/g,''))||0)))};setA();
+    const upd=()=>{Object.assign(l,{desc:d.value,qty:qy.value,unit:u.value,rate:rt.value,mat:cb.checked});setA();save();renderCisTot()};
+    [d,qy,rt].forEach(x=>x.addEventListener('input',upd));[u,cb].forEach(x=>x.addEventListener('change',upd));
+    r.querySelector('button').onclick=()=>{c.lines.splice(i,1);save();renderCisLines()};box.appendChild(r)});
+  renderCisTot()}
+function renderCisTot(){const c=cisD(),t=cisTotals(c),y=cisYtd(c);
+  const rl=c.rate==='gross'?'No deduction (gross payment status)':`CIS deduction ${c.rate}% of £${t.lab.toFixed(2)} labour`;
+  document.getElementById('cisTot').innerHTML=`<span>Labour</span><span>${money(t.lab)}</span><span>Materials (no deduction)</span><span>${money(t.mat)}</span><span>Gross payment</span><span>${money(t.gross)}</span><span class="neg">${rl}</span><span class="neg">${money(-t.ded)}</span><span class="net">Net payment to subcontractor</span><span class="net">${money(t.net)}</span>`;
+  document.getElementById('cisYtd').textContent=c.name?`Tax year ${y.ty} to date for ${c.name}: gross ${money(y.gross)}, CIS deducted ${money(y.ded)} (including this slip)`:'';
+  document.getElementById('cisTaxMonth').value=c.payDate?dLong(cisTaxMonth(c.payDate)):'';
+  const pill=document.getElementById('cisRatePill');pill.textContent=c.rate==='gross'?'Gross: 0%':c.rate+'% deduction';pill.className='pill '+(c.rate==='30'?'bad':c.rate==='gross'?'ok':'warn');
+  const g=cisGaps(c),w=document.getElementById('cisWarn');w.hidden=!g.length;w.textContent=g.length?'Still needed before you save: '+g.join(', ')+'.':''}
+function cisEditUI(){const on=!!S.cis.edit,bar=document.getElementById('cisEditBar');bar.hidden=!on;bar.style.display=on?'flex':'none';
+  if(on)document.getElementById('cisEditTxt').textContent=`Editing saved pay slip ${cisD().no}. Save to update it, or cancel to leave it as it was.`;
+  document.getElementById('cisSave').textContent=on?'Save changes & export PDF':'Save & export pay slip PDF';
+  document.getElementById('cisTitle').textContent=on?'Pay slip '+cisD().no:'New pay slip'}
+function renderCisForm(){const c=cisD();document.querySelectorAll('[data-cis]').forEach(el=>{el.value=c[el.dataset.cis]??''});
+  const sel=document.getElementById('cisWho');sel.innerHTML='<option value="">Pick from Workers, or type below</option>'+S.workers.filter(w=>w.name).map(w=>`<option value="${w.id}"></option>`).join('');
+  [...sel.options].slice(1).forEach(o=>{const w=S.workers.find(x=>x.id===o.value);o.textContent=w.name+(w.cis?` (${w.cis==='gross'?'gross':w.cis+'%'})`:'')});sel.value=c.workerId&&S.workers.some(w=>w.id===c.workerId)?c.workerId:'';
+  cisEditUI();renderCisLines()}
+function renderCisList(){const box=document.getElementById('cisList');box.innerHTML='';
+  if(!S.cis.list.length)box.innerHTML='<p class="empty">No pay slips saved yet.</p>';
+  const ty=cisTaxYear(todayIso());let tg=0,td=0;
+  S.cis.list.slice().sort((a,b)=>(b.payDate||'').localeCompare(a.payDate||'')||String(b.no).localeCompare(String(a.no))).forEach(c=>{const t=cisTotals(c);if(cisTaxYear(c.payDate)===ty){tg+=t.gross;td+=t.ded}
+    const r=document.createElement('div');r.className='person';
+    r.innerHTML=`<div class="who"><b></b><small></small></div><div class="row"><button class="btn small">PDF</button><button class="btn small ghost">Edit</button><button class="btn small ghost">Copy for next period</button><button class="btn small ghost" style="color:var(--bad)">Delete</button></div>`;
+    r.querySelector('b').textContent=`${c.no} · ${c.name||'No name'} · net ${money(t.net)}`;
+    r.querySelector('small').textContent=`Paid ${dLong(c.payDate)} · gross ${money(t.gross)} · CIS ${money(t.ded)}${c.rate==='gross'?' (gross status)':` at ${c.rate}%`} · tax month to ${dLong(cisTaxMonth(c.payDate))}`;
+    const [pdf,ed,cp,del]=r.querySelectorAll('button');
+    pdf.onclick=async()=>{pdf.disabled=true;try{await exportCis([c],document.getElementById('cisMsg'))}finally{pdf.disabled=false}};
+    ed.onclick=()=>{S.cis.draft=JSON.parse(JSON.stringify(c));S.cis.edit=c.id;save();renderCisForm();window.scrollTo({top:0,behavior:'smooth'})};
+    cp.onclick=()=>{const n=JSON.parse(JSON.stringify(c));Object.assign(n,{id:'c'+Math.random().toString(36).slice(2,8),no:'',payDate:isoAdd(c.payDate,7),periodEnd:c.periodEnd?isoAdd(c.periodEnd,7):''});S.cis.draft=n;S.cis.edit=null;save();renderCisForm();window.scrollTo({top:0,behavior:'smooth'})};
+    del.onclick=()=>{if(!confirm(`Delete pay slip ${c.no} for ${c.name}? This can't be undone. If it's already been included in a CIS return, correct the return with HMRC too.`))return;S.cis.list=S.cis.list.filter(x=>x.id!==c.id);if(S.cis.edit===c.id){S.cis.edit=null;S.cis.draft=null}log(`CIS pay slip ${c.no} deleted`,S.biz.name);save();renderCis()};
+    box.appendChild(r)});
+  document.getElementById('cisSum').textContent=S.cis.list.length?`Tax year ${ty}: gross ${money(tg)} · CIS ${money(td)}`:''}
+function renderCisMonth(){const sel=document.getElementById('cisMonth');const months=[...new Set(S.cis.list.map(c=>cisTaxMonth(c.payDate)).concat([cisTaxMonth(todayIso())]))].filter(Boolean).sort().reverse();
+  if(!S.cis.month||!months.includes(S.cis.month))S.cis.month=months[0];sel.innerHTML=months.map(m=>`<option value="${m}">${dLong(m)} (from ${dLong(isoAdd(m,-30).slice(0,8)+'06')})</option>`).join('');sel.value=S.cis.month;
+  const rows=cisMonthRows(S.cis.month);const box=document.getElementById('cisMonthTbl');
+  if(!rows.length){box.innerHTML='<p class="empty">No payments in this tax month. You still need to file a nil return unless you have told HMRC you are inactive.</p>';return}
+  const T=rows.reduce((a,r)=>({g:a.g+r.gross,m:a.m+r.mat,d:a.d+r.ded}),{g:0,m:0,d:0});
+  box.innerHTML=`<div style="overflow-x:auto"><table class="cism"><thead><tr><th>Subcontractor</th><th>UTR</th><th>Verification no.</th><th class="n">Gross payment</th><th class="n">Materials</th><th class="n">CIS deducted</th></tr></thead><tbody></tbody></table></div><p class="hint">Pay ${money(T.d)} to HMRC by ${dLong(isoAdd(S.cis.month,17))} if paying electronically. Return due ${dLong(isoAdd(S.cis.month,14))}.</p>`;
+  const tb=box.querySelector('tbody');rows.forEach(r=>{const tr=document.createElement('tr');tr.innerHTML='<td></td><td class="mono"></td><td class="mono"></td><td class="n"></td><td class="n"></td><td class="n"></td>';const td=tr.querySelectorAll('td');[r.name,r.utr,r.ver||'-',money(r.gross),money(r.mat),money(r.ded)].forEach((v,i)=>td[i].textContent=v);tb.appendChild(tr)});
+  const tr=document.createElement('tr');tr.className='tot';tr.innerHTML=`<td colspan="3">Total (${rows.length} subcontractor${rows.length>1?'s':''})</td><td class="n">${money(T.g)}</td><td class="n">${money(T.m)}</td><td class="n">${money(T.d)}</td>`;tb.appendChild(tr)}
+function cisMonthSlips(m){return S.cis.list.filter(c=>cisTaxMonth(c.payDate)===m).sort((a,b)=>(a.payDate||'').localeCompare(b.payDate||''))}
+function cisMonthRows(m){const by={};cisMonthSlips(m).forEach(c=>{const k=cisKey(c),t=cisTotals(c);const r=by[k]||(by[k]={name:c.name,utr:c.utr,ver:c.ver,rate:c.rate,gross:0,mat:0,ded:0,n:0});r.gross=r2c(r.gross+t.gross);r.mat=r2c(r.mat+t.mat);r.ded=r2c(r.ded+t.ded);r.n++;if(c.ver)r.ver=c.ver});return Object.values(by)}
+function renderCis(){renderCisForm();renderCisList();renderCisMonth()}
+document.querySelectorAll('[data-cis]').forEach(el=>{const h=()=>{const c=cisD();c[el.dataset.cis]=el.value;save();renderCisTot()};el.addEventListener('input',h);el.addEventListener('change',h)});
+document.getElementById('cisWho').onchange=e=>{const w=S.workers.find(x=>x.id===e.target.value);if(!w)return;cisFromWorker(cisD(),w);save();renderCisForm()};
+document.getElementById('cisAdd').onclick=()=>{cisD().lines.push({desc:'',qty:'',unit:'day',rate:'',mat:false});save();renderCisLines()};
+document.getElementById('cisFromTs').onclick=()=>{const c=cisD(),hint=document.getElementById('cisTsHint');const end=c.periodEnd||c.payDate;
+  const w=S.workers.find(x=>x.id===c.workerId)||S.workers.find(x=>x.name&&x.name===c.name);
+  const list=(S.ts&&S.ts.list||[]).filter(t=>t.operative&&c.name&&t.operative.trim().toLowerCase()===c.name.trim().toLowerCase()&&t.weekEnd<=end&&t.weekEnd>isoAdd(end,-7));
+  if(!list.length){hint.textContent=`No timesheet for ${c.name||'this subcontractor'} with a week ending ${dLong(isoAdd(end,-6))} to ${dLong(end)}.`;return}
+  if(!w||!w.day){hint.textContent='Add a day rate for this subcontractor on the Workers tab first.';return}
+  const lab=x=>!x.desc&&!x.qty;c.lines=c.lines.filter(x=>!lab(x));const len=parseFloat(w.dayHrs)||10;
+  list.forEach(t=>{const days=tsDaysWorked(t);let ot=0;t.days.forEach(d=>{const h=tsDayHrs(d);if(h>len)ot+=h-len});ot=Math.round(ot*100)/100;
+    c.lines.push({desc:`${(w.roles||'Lifting operations').split(',')[0].trim()}, w/e ${dLong(t.weekEnd)}${t.site?' at '+String(t.site).split('\n')[0]:''} (timesheet ${t.no})`,qty:String(days),unit:'day',rate:String(w.day),mat:false});
+    if(ot>0&&w.ot)c.lines.push({desc:`Overtime beyond ${len} hours a day, w/e ${dLong(t.weekEnd)}`,qty:String(ot),unit:'hour',rate:String(w.ot),mat:false})});
+  if(!c.site&&list[0].site)c.site=String(list[0].site).split('\n')[0];save();renderCisForm();hint.textContent=`Added ${list.length} timesheet${list.length>1?'s':''}.`};
+document.getElementById('cisNew').onclick=()=>{S.cis.draft=newCisSlip();S.cis.edit=null;save();renderCisForm();document.getElementById('cisMsg').textContent=''};
+document.getElementById('cisEditCancel').onclick=()=>{S.cis.draft=newCisSlip();S.cis.edit=null;save();renderCisForm()};
+document.getElementById('cisMonth').onchange=e=>{S.cis.month=e.target.value;save();renderCisMonth()};
+document.getElementById('cisDraft').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{await exportCis([{...cisD(),no:cisD().no||'DRAFT',draft:true}],document.getElementById('cisMsg'))}finally{b.disabled=false}};
+document.getElementById('cisSave').onclick=async e=>{const b=e.currentTarget,msg=document.getElementById('cisMsg'),c=cisD();const g=cisGaps(c);
+  if(g.length){msg.className='msg bad';msg.textContent='Still needed: '+g.join(', ')+'.';return}
+  b.disabled=true;try{
+  if(!c.no){const seq=S.cis.seq||1;S.cis.seq=seq+1;c.no=`APX-CIS-${(c.payDate||todayIso()).slice(0,4)}-${String(seq).padStart(3,'0')}`}
+  c.biz={name:S.biz.name,address:S.biz.address,payeRef:S.biz.payeRef,aoRef:S.biz.aoRef,phone:S.biz.phone,email:S.biz.email,web:S.biz.web};
+  const copy=JSON.parse(JSON.stringify(c));const i=S.cis.list.findIndex(x=>x.id===c.id);if(i>=0)S.cis.list[i]=copy;else S.cis.list.push(copy);
+  log(`CIS pay slip ${c.no} ${i>=0?'updated':'saved'}: ${c.name}, net ${money(cisTotals(c).net)}`,S.biz.name);
+  const wasEdit=i>=0;S.cis.draft=newCisSlip();S.cis.edit=null;save();renderCis();
+  await exportCis([copy],msg);if(msg.className!=='msg bad'){msg.className='msg ok';msg.textContent=`${copy.no} ${wasEdit?'updated':'saved'}. `+msg.textContent}}finally{b.disabled=false}};
+document.getElementById('cisCsv').onclick=async()=>{const m=S.cis.month,msg=document.getElementById('cisMonthMsg');const sl=cisMonthSlips(m);if(!sl.length){msg.className='msg bad';msg.textContent='No pay slips in this tax month.';return}
+  const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;const rows=[['Statement','Pay date','Tax month ending','Subcontractor','UTR','Verification no.','CIS rate','Labour','Materials','Gross payment','CIS deducted','Net paid']];
+  sl.forEach(c=>{const t=cisTotals(c);rows.push([c.no,c.payDate,cisTaxMonth(c.payDate),c.name,c.utr,c.ver,c.rate==='gross'?'0%':c.rate+'%',t.lab.toFixed(2),t.mat.toFixed(2),t.gross.toFixed(2),t.ded.toFixed(2),t.net.toFixed(2)])});
+  await saveFile(new TextEncoder().encode('\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n')),`CIS_month_to_${m}.csv`,msg)};
+document.getElementById('cisMonthPdf').onclick=async e=>{const b=e.currentTarget,msg=document.getElementById('cisMonthMsg');const sl=cisMonthSlips(S.cis.month);if(!sl.length){msg.className='msg bad';msg.textContent='No pay slips in this tax month.';return}
+  b.disabled=true;try{await exportCis(sl,msg,`CIS_statements_month_to_${S.cis.month}.pdf`)}finally{b.disabled=false}};
+async function exportCis(slips,msg,fname){msg.className='msg';msg.textContent='Building PDF…';
+  const {PDFDocument,StandardFonts}=PDFLib;const doc=await PDFDocument.create();const f=await doc.embedFont(StandardFonts.Helvetica),fb=await doc.embedFont(StandardFonts.HelveticaBold);
+  let logo=null;try{logo=await doc.embedJpg(Uint8Array.from(atob(APX_LOGO_JPG),c=>c.charCodeAt(0)))}catch(e){}
+  for(const c of slips)drawCisSlip(doc,c,c.biz||S.biz,f,fb,logo);
+  doc.setTitle(clean(slips.length===1?'CIS statement '+slips[0].no:'CIS statements'));doc.setAuthor(clean(S.biz.name||''));
+  const one=slips[0];return saveFile(await doc.save(),fname||`CIS_Statement_${String(one.no).replace(/[^\w-]+/g,'_')}_${String(one.name||'').replace(/[^\w]+/g,'_')}.pdf`,msg)}
+function drawCisSlip(doc,c,biz,f,fb,logo){
+  const {rgb}=PDFLib;const W=595,H=842,M=40,CW=W-2*M;const NAVY=rgb(.07,.16,.29),GREY=rgb(.38,.42,.48),LINE=rgb(.82,.85,.89),SOFT=rgb(.95,.96,.98),BLACK=rgb(.07,.09,.12),RED=rgb(.72,.2,.16),WHITE=rgb(1,1,1);
+  const t=cisTotals(c),y0=cisYtd(c);const p=doc.addPage([W,H]);let y;
+  const txt=(s,x,yy,size,font,color)=>p.drawText(clean(s),{x,y:yy,size,font:font||f,color:color||BLACK});
+  const rt=(s,x,yy,size,font,color)=>{s=clean(s);p.drawText(s,{x:x-tw(font||f,s,size),y:yy,size,font:font||f,color:color||BLACK})};
+  const wrapT=(s,size,font,maxW)=>{const out=[];clean(s).split('\n').forEach(par=>{let line='';par.split(' ').forEach(w=>{const tst=line?line+' '+w:w;if(tw(font,tst,size)>maxW&&line){out.push(line);line=w}else line=tst});out.push(line)});return out};
+  // header band
+  p.drawRectangle({x:0,y:H-86,width:W,height:86,color:NAVY});let hx=M;if(logo){p.drawImage(logo,{x:M-4,y:H-80,width:74,height:74});hx=M+82}
+  txt('CIS STATEMENT',hx,H-42,22,fb,WHITE);txt('Payment and deduction statement, Construction Industry Scheme',hx,H-60,9.5,f,rgb(.82,.86,.92));
+  rt(biz.name||'',W-M,H-40,11,fb,WHITE);rt(c.no+(c.draft?'  |  DRAFT':''),W-M,H-57,10,f,rgb(.82,.86,.92));
+  // meta boxes
+  y=H-108;const meta=[['Statement no.',c.no],['Pay date',dLong(c.payDate)],['Work period ending',c.periodEnd?dLong(c.periodEnd):'-'],['Tax month ending',dLong(cisTaxMonth(c.payDate))]];const bw=CW/4;
+  meta.forEach(([k,v],i)=>{const x=M+i*bw;p.drawRectangle({x,y:y-38,width:bw,height:42,color:SOFT,borderColor:LINE,borderWidth:.6});txt(k,x+8,y-10,7.5,fb,GREY);txt(v,x+8,y-27,10.5,fb)});
+  y-=62;
+  // parties
+  const colW=CW/2-10,xR=M+CW/2+10;txt('CONTRACTOR (PAYER)',M,y,8,fb,GREY);txt('SUBCONTRACTOR',xR,y,8,fb,GREY);y-=15;
+  const L=[[biz.name||'',fb]].concat(String(biz.address||'').split('\n').filter(Boolean).map(l=>[l]),[[`Employer PAYE reference: ${biz.payeRef||'[not set]'}`]]);
+  const R=[[c.name||'',fb]].concat(c.trading?[[`Trading as ${c.trading}`]]:[],String(c.address||'').split('\n').filter(Boolean).map(l=>[l]),[[`UTR: ${c.utr||'-'}`]],c.ver?[[`Verification number: ${c.ver}`]]:[],[[`CIS status: ${c.rate==='gross'?'Gross payment':c.rate==='30'?'Unmatched / not registered (30%)':'Registered (20%)'}`]]);
+  let yl=y,yr=y;L.forEach(([s,fn])=>wrapT(s,10,fn||f,colW).forEach(l=>{txt(l,M,yl,10,fn);yl-=13}));R.forEach(([s,fn])=>wrapT(s,10,fn||f,colW).forEach(l=>{txt(l,xR,yr,10,fn);yr-=13}));
+  y=Math.min(yl,yr)-10;if(c.site){txt('Job / site: '+c.site,M,y,9,f,GREY);y-=16}
+  // lines table
+  const C={d:M+8,q:M+318,u:M+326,r:M+438,a:W-M-8};
+  p.drawRectangle({x:M,y:y-8,width:CW,height:22,color:NAVY});txt('DESCRIPTION',C.d,y,8,fb,WHITE);rt('UNITS',C.q,y,8,fb,WHITE);txt('UNIT',C.u,y,8,fb,WHITE);rt('RATE',C.r,y,8,fb,WHITE);rt('AMOUNT',C.a,y,8,fb,WHITE);y-=26;
+  const lines=(c.lines||[]).filter(l=>l.desc||l.qty||l.rate);
+  lines.forEach(l=>{const a=r2c((parseFloat(l.qty)||0)*(parseFloat(String(l.rate).replace(/[£,]/g,''))||0));const ds=wrapT((l.desc||'')+(l.mat?' (materials, no deduction)':''),9.5,f,296);
+    if(y-ds.length*12<260)return;ds.forEach((s,k)=>txt(s,C.d,y-k*12,9.5));rt(String(l.qty||''),C.q,y,9.5);txt(l.unit||'',C.u,y,9.5,f,GREY);rt(money(parseFloat(String(l.rate).replace(/[£,]/g,''))||0),C.r,y,9.5);rt(money(a),C.a,y,9.5,fb);
+    p.drawLine({start:{x:M,y:y-(ds.length-1)*12-7},end:{x:W-M,y:y-(ds.length-1)*12-7},thickness:.5,color:LINE});y-=ds.length*12+14});
+  // totals (right) and year to date (left)
+  y-=8;const top=y,tx=W-M-250;const trow=(k,v,bold,color)=>{txt(k,tx,y,10,bold?fb:f,color);rt(v,C.a,y,10,bold?fb:f,color);y-=17};
+  trow('Labour',money(t.lab));trow('Materials (no deduction)',money(t.mat));trow('Gross payment (excluding VAT)',money(t.gross),true);
+  trow(c.rate==='gross'?'CIS deduction (gross status)':`CIS deduction ${c.rate}% of labour`,money(-t.ded),false,RED);
+  y-=4;p.drawRectangle({x:tx-8,y:y-8,width:W-M-tx+8,height:24,color:NAVY});txt('NET PAYMENT',tx,y,11,fb,WHITE);rt(money(t.net),C.a,y,11,fb,WHITE);y-=30;
+  {let yy=top;p.drawRectangle({x:M,y:yy-74,width:210,height:86,color:SOFT,borderColor:LINE,borderWidth:.6});txt(`TAX YEAR ${y0.ty} TO DATE`,M+10,yy-4,8,fb,GREY);yy-=22;
+    [['Gross payments',money(y0.gross)],['Materials',money(y0.mat)],['CIS deducted',money(y0.ded)]].forEach(([k,v])=>{txt(k,M+10,yy,9.5);rt(v,M+200,yy,9.5,fb);yy-=16})}
+  y=Math.min(y,top-90)-8;
+  // notes
+  const notes=[`${biz.name||'The contractor'} has deducted the amount above under the Construction Industry Scheme and pays it to HM Revenue & Customs. Keep this statement: you need it to claim the deduction against your tax and National Insurance (on your Self Assessment return, or through your company's PAYE if you trade as a limited company).`,
+    c.vatReg?'Amounts exclude VAT. Where the VAT domestic reverse charge for construction services applies, the contractor accounts for the VAT.':'Amounts exclude VAT.',
+    'Statements are issued for each tax month (6th to the 5th). Please check your details and tell us straight away if anything is wrong.'];
+  notes.forEach(n=>wrapT(n,8.5,f,CW).forEach(l=>{txt(l,M,y,8.5,f,GREY);y-=11.5}));
+  // footer
+  p.drawLine({start:{x:M,y:40},end:{x:W-M,y:40},thickness:.5,color:LINE});txt([biz.name,biz.phone,biz.email,biz.web].filter(Boolean).join('  |  '),M,28,7.5,f,GREY);rt('Private and confidential',W-M,28,7.5,fb,GREY)}
 
 /* ---------- plant daily checks ---------- */
 const PC_TYPES={
