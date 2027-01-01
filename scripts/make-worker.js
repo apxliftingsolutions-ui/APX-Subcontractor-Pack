@@ -26,7 +26,7 @@ rep('brand', '<b>APX JOB PACK</b>', '<b>APX SUBCONTRACTOR PACK</b>');
 
 // 2. Menus: worker sections only
 rep('menu groups', /const GROUPS=\[.*?\];/,
-  "const GROUPS=[['Job & sign-offs','Sign-offs',['job','plan','load','permit','rescue','brief','tbt']],['Checks','Checks',['loler','pc','audit']],['Timesheets','Hours',['ts']],['My details','Me',['wk']],['Export pack','Export',['pack']]];");
+  "const GROUPS=[['Job & sign-offs','Sign-offs',['job','plan','load','permit','rescue','brief','tbt']],['Checks','Checks',['loler','pc','audit']],['Timesheets','Hours',['ts']],['Me','Me',['wk','test']],['Export pack','Export',['pack']]];");
 rep('leftover tabs', "tabs.filter(b=>!used.has(b.dataset.tab)).forEach(",
   "const OFFICE=" + JSON.stringify(OFFICE) + ";tabs.filter(b=>!used.has(b.dataset.tab)&&!OFFICE.includes(b.dataset.tab)).forEach(");
 OFFICE.forEach(t => rep('hide tab ' + t, `data-tab="${t}" aria-selected="false"`, `data-tab="${t}" aria-selected="false" hidden`));
@@ -105,6 +105,20 @@ rep('audit empty text', "No audits planned. Book one in Audit calendar, or add o
 rep('audit open text', "Open an audit from the list above or the calendar, or book one in Audit calendar.", "Open an audit from the list above, or tap + New audit.");
 rep('audit auditor', "auditor:S.biz.director||'Andrej Peles'", "auditor:(S.workers&&S.workers[0]&&S.workers[0].name)||''");
 rep('audit auditor field', "g('auSAuditor').value=S.biz.director||'Andrej Peles'", "g('auSAuditor').value=(S.workers&&S.workers[0]&&S.workers[0].name)||''");
+
+// 13. Lifting knowledge test (typed answers, timer and integrity checks) under Me
+rep('test tab', '<button role="tab" data-tab="wk" aria-selected="false">My details</button>',
+  '<button role="tab" data-tab="wk" aria-selected="false">My details</button>\n      <button role="tab" data-tab="test" aria-selected="false">Lifting test</button>');
+rep('test section', '<section class="view" id="v-pack" hidden>', `<section class="view" id="v-test" hidden>
+  <div><h2>Lifting test</h2><p class="lede">A short test of lifting knowledge for APX. Type your answers, submit, then export the PDF and send it to APX.</p></div>
+  <div id="ltBody"></div>
+</section>
+<section class="view" id="v-pack" hidden>`);
+rep('test css', '/* APX Subcontractor Pack: worker edition */', `/* APX Subcontractor Pack: worker edition */
+.lt-text{font-size:17px;line-height:1.45;font-weight:600;margin:12px 0;user-select:none;-webkit-user-select:none}
+.lt-bar{height:6px;background:var(--line,#dde2e8);border-radius:3px;overflow:hidden;margin-top:8px}.lt-bar i{display:block;height:100%;background:var(--accent,#f3c300)}
+#ltAns{width:100%;font-size:16px}`);
+rep('test script', 'setInterval(refresh,60000);\n})();', 'setInterval(refresh,60000);\nconst QS=' + JSON.stringify(require('./lifting-test-questions.js')) + ';\n' + fs.readFileSync(path.join(__dirname,'lifting-test.js'),'utf8').split('$').join('$$') + '\n})();');
 
 fs.writeFileSync(path.join(root, 'www', 'index.html'), h);
 console.log('  built www/index.html (APX Subcontractor Pack)');
